@@ -1,0 +1,15 @@
+* text=auto
+
+# Recursos binarios: sin normalización de saltos de línea
+*.avif binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
