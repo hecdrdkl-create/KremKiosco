@@ -203,7 +203,7 @@ export function NewArrivals({ onOpen }: { onOpen: (p: Perfume) => void }) {
                 >
                   <div
                     className={cn(
-                      "relative aspect-[3/4] overflow-hidden rounded-t-full border transition-all duration-300",
+                      "relative aspect-[3/4] overflow-hidden rounded-t-full border transition-[color,background-color,border-color,opacity,transform] duration-200",
                       k === i ? "-translate-y-1 border-champagne bg-champagne/10" : "border-goldline/25 opacity-55 hover:opacity-100"
                     )}
                   >
