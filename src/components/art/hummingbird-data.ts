@@ -30,8 +30,6 @@ const E = {
   jade: "#0A8F6A",
 };
 
-export const HB_PALETTE = E;
-
 export const HB_FAR_WING: Facet[] = [
   { d: P([[120, 96], [88, 30], [104, 8]]), fill: E.deep, layer: "far" },
   { d: P([[120, 96], [104, 8], [130, 12]]), fill: E.tealDeep, layer: "far", shimmer: true },
@@ -178,16 +176,6 @@ export const HB_SPARKLES: { cx: number; cy: number; s: number; delay: string; st
   { cx: 150, cy: 200, s: 3, delay: "1.7s" },
   { cx: 18, cy: 120, s: 2.6, delay: "2.7s", star: true },
   { cx: 208, cy: 170, s: 2.8, delay: "0.4s" },
-];
-
-/** Orden de pintura (de atrás hacia delante). */
-export const HB_ALL: Facet[] = [
-  ...HB_FAR_WING,
-  ...HB_TAIL,
-  ...HB_BODY,
-  ...HB_NEAR_WING,
-  ...HB_HEAD,
-  ...HB_BEAK,
 ];
 
 export const GOLD = "#D4AF37";

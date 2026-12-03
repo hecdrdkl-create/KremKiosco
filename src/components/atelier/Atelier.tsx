@@ -96,11 +96,11 @@ function Chapter({
       <motion.span
         aria-hidden
         className={cn(
-          "absolute left-0 top-1 flex h-[27px] w-[27px] items-center justify-center border font-display text-[0.72rem] leading-none transition-colors duration-700",
+          "absolute left-0 top-1 flex h-[27px] w-[27px] items-center justify-center border font-display text-[0.72rem] leading-none transition-colors duration-300",
           answered ? "border-ink bg-ink text-goldline" : "border-oldgold/50 bg-ivory text-gilt/70"
         )}
         animate={answered ? { scale: [1, 1.22, 1] } : { scale: 1 }}
-        transition={{ duration: 0.75, ease: SILK }}
+        transition={{ duration: 0.35, ease: SILK }}
       >
         {numeral}
       </motion.span>
@@ -131,7 +131,7 @@ function Answer({
       aria-pressed={on}
       title={title}
       className={cn(
-        "eyebrow group relative inline-flex min-h-12 items-center gap-2.5 overflow-hidden border px-4 text-[0.56rem] transition-all duration-500 active:scale-[0.985]",
+        "eyebrow group relative inline-flex min-h-12 items-center gap-2.5 overflow-hidden border px-4 text-[0.56rem] transition-[color,background-color,border-color,opacity,transform] duration-200 active:scale-[0.985]",
         on
           ? "border-ink bg-ink text-goldline"
           : "border-oldgold/45 bg-ivory text-bronze hover:-translate-y-0.5 hover:border-champagne hover:bg-alabaster",
@@ -140,7 +140,7 @@ function Answer({
     >
       <span
         aria-hidden
-        className={cn("absolute inset-x-0 bottom-0 h-0 bg-champagne/10 transition-all duration-500 group-hover:h-full", on && "opacity-0")}
+        className={cn("absolute inset-x-0 bottom-0 h-0 bg-champagne/10 transition-[color,background-color,border-color,opacity,transform] duration-200 group-hover:h-full", on && "opacity-0")}
       />
       <span className="relative flex items-center gap-2.5">
         <DiamondIcon size={5} className={on ? "text-goldline" : "text-oldgold/40 group-hover:text-champagne"} />
@@ -174,7 +174,7 @@ function PriceRuler({ value, onChange }: { value: string | null; onChange: (v: s
               onClick={() => onChange(on ? null : t.id)}
               aria-pressed={on}
               className={cn(
-                "group flex min-h-[58px] flex-col items-center justify-center gap-1 border px-1 py-2 text-center transition-all duration-500 active:scale-[0.97]",
+                "group flex min-h-[58px] flex-col items-center justify-center gap-1 border px-1 py-2 text-center transition-[color,background-color,border-color,opacity,transform] duration-200 active:scale-[0.97]",
                 on ? "border-ink bg-ink text-goldline" : "border-oldgold/45 bg-ivory text-bronze hover:border-champagne hover:bg-alabaster"
               )}
             >
@@ -195,7 +195,7 @@ function PriceRuler({ value, onChange }: { value: string | null; onChange: (v: s
             <span
               key={t.id}
               aria-hidden
-              className={cn("absolute top-[6px] h-[9px] border-r border-oldgold/25 transition-colors duration-700", active?.id === t.id && "bg-goldline/20")}
+              className={cn("absolute top-[6px] h-[9px] border-r border-oldgold/25 transition-colors duration-300", active?.id === t.id && "bg-goldline/20")}
               style={{ left: `${left}%`, width: `${width}%` }}
             />
           );
@@ -205,9 +205,10 @@ function PriceRuler({ value, onChange }: { value: string | null; onChange: (v: s
             <motion.span
               layout
               initial={{ opacity: 0, scaleY: 0.4 }}
-              animate={{ opacity: 1, scaleY: 1, left: `${bandLeft}%`, width: `${bandWidth}%` }}
+              animate={{ opacity: 1, scaleY: 1 }}
               exit={{ opacity: 0, scaleY: 0.4 }}
-              transition={{ duration: 0.8, ease: SILK }}
+              transition={{ duration: 0.3, ease: SILK }}
+              style={{ left: `${bandLeft}%`, width: `${bandWidth}%` }}
               className="absolute top-[4px] h-[13px] border-y-2 border-ink bg-ink"
             >
               <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-goldline/70" />
@@ -286,11 +287,10 @@ function Portrait({
       <AnimatePresence initial={false}>
         {answered && results.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.7, ease: SILK }}
-            className="overflow-hidden"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: SILK }}
           >
             <div className="mt-5 grid grid-cols-2 gap-5">
               {[
@@ -302,14 +302,17 @@ function Portrait({
                   <p className="mt-1 font-serif text-[1.1rem] leading-none text-ink">{g.detail}</p>
                   <div className="relative mt-2.5 h-px bg-silk/70">
                     <motion.span
-                      className="absolute inset-y-0 left-0 h-px bg-gradient-to-r from-oldgold to-goldline"
-                      animate={{ width: `${g.value * 10}%` }}
-                      transition={{ duration: 1.2, ease: SILK }}
+                      className="absolute inset-0 origin-left bg-gradient-to-r from-oldgold to-goldline"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: g.value / 10 }}
+                      transition={{ duration: 0.4, ease: SILK }}
                     />
                     <motion.span
                       className="absolute -top-[3px] h-[7px] w-[7px] rotate-45 bg-goldline"
-                      animate={{ left: `${g.value * 10}%` }}
-                      transition={{ duration: 1.2, ease: SILK }}
+                      style={{ left: `${g.value * 10}%` }}
+                      initial={{ opacity: 0, scale: 0.4 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.35, ease: SILK, delay: 0.3 }}
                     />
                   </div>
                 </div>
@@ -324,7 +327,7 @@ function Portrait({
                     key={n.note}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: SILK, delay: 0.1 + i * 0.05 }}
+                    transition={{ duration: 0.45, ease: SILK, delay: 0.08 + i * 0.04 }}
                     className="font-serif italic leading-tight text-goldline"
                     style={{ fontSize: `${0.95 + n.weight * 0.75}rem`, opacity: 0.5 + n.weight * 0.5 }}
                   >
@@ -349,7 +352,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
   const [visible, setVisible] = useState(REVEAL_STEP);
   const overlayRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
-  const frameProgress = useTimedProgress(4.2, 0.15);
+  const frameProgress = useTimedProgress(2.6, 0.15);
 
   useEffect(() => {
     const lenis = getLenis();
@@ -422,8 +425,8 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
       className="bg-salon fixed inset-0 z-[90] overflow-y-auto overscroll-contain text-ivory"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.7, ease: SILK } }}
-      transition={{ duration: 0.9, ease: SILK }}
+      exit={{ opacity: 0, transition: { duration: 0.35, ease: SILK } }}
+      transition={{ duration: 0.5, ease: SILK }}
     >
       {/* atmósfera del salón privado */}
       <div
@@ -438,8 +441,8 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
         <span
           key={i}
           aria-hidden
-          className="pointer-events-none fixed rounded-full bg-goldline"
-          style={{ left: `${m.l}%`, top: `${m.t}%`, width: m.s, height: m.s, opacity: 0, animation: `dust ${m.du}s ease-in-out ${m.d}s infinite` }}
+          className="hb-dust pointer-events-none fixed rounded-full bg-goldline"
+          style={{ left: `${m.l}%`, top: `${m.t}%`, width: m.s, height: m.s, opacity: 0, ["--dur" as string]: `${m.du}s`, ["--del" as string]: `${m.d}s` }}
         />
       ))}
       <DecoFrame tone="dark" progress={frameProgress} cornerSize={38} className="pointer-events-none fixed inset-2 sm:inset-5" />
@@ -467,7 +470,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
           </div>
           <button
             onClick={onClose}
-            className="group flex min-h-12 items-center gap-3 border border-goldline/55 px-4 text-goldline transition-all duration-500 hover:bg-goldline hover:text-ink sm:px-6"
+            className="group flex min-h-12 items-center gap-3 border border-goldline/55 px-4 text-goldline transition-[color,background-color,border-color,opacity,transform] duration-200 hover:bg-goldline hover:text-ink sm:px-6"
           >
             <span className="eyebrow text-[0.56rem]">
               <span className="hidden sm:inline">Cerrar el atelier</span>
@@ -483,7 +486,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
         <motion.section
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: SILK, delay: 0.15 }}
+          transition={{ duration: 0.5, ease: SILK, delay: 0.1 }}
           className="wide:sticky wide:top-6 wide:self-start"
         >
           <div className="atelier-paper relative bg-ivory text-ink shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)]">
@@ -554,11 +557,11 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
                         onClick={() => setGender(on ? null : g.id)}
                         aria-pressed={on}
                         className={cn(
-                          "group relative flex min-h-[92px] flex-col items-center justify-center gap-2 border px-2 py-4 transition-all duration-500 active:scale-[0.98]",
+                          "group relative flex min-h-[92px] flex-col items-center justify-center gap-2 border px-2 py-4 transition-[color,background-color,border-color,opacity,transform] duration-200 active:scale-[0.98]",
                           on ? "border-ink bg-ink text-goldline" : "border-oldgold/45 bg-ivory text-bronze hover:-translate-y-0.5 hover:border-champagne hover:bg-alabaster"
                         )}
                       >
-                        <svg viewBox="0 0 32 32" width={26} height={26} fill="none" stroke="currentColor" strokeWidth={1.1} aria-hidden className="transition-transform duration-700 group-hover:scale-110">
+                        <svg viewBox="0 0 32 32" width={26} height={26} fill="none" stroke="currentColor" strokeWidth={1.1} aria-hidden className="transition-transform duration-200 group-hover:scale-110">
                           {g.id === "masculino" && <path d="M16 3 L27 9 V20 L16 29 L5 20 V9 Z M16 10 V22 M11 15 L16 10 L21 15" />}
                           {g.id === "femenino" && <path d="M16 3 C21 8 23 12 23 16 C23 23 20 29 16 29 C12 29 9 23 9 16 C9 12 11 8 16 3 Z M12 15 H20 M16 15 V29" />}
                           {g.id === "unisex" && (
@@ -600,7 +603,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
                   onClick={surprise}
                   disabled={!ranked.length}
                   className={cn(
-                    "eyebrow inline-flex min-h-11 items-center gap-2 border px-4 text-[0.52rem] transition-all duration-500",
+                    "eyebrow inline-flex min-h-11 items-center gap-2 border px-4 text-[0.52rem] transition-[color,background-color,border-color,opacity,transform] duration-200",
                     ranked.length ? "border-oldgold/50 text-ink hover:bg-ink hover:text-goldline" : "border-oldgold/25 text-oldgold/40"
                   )}
                 >
@@ -637,9 +640,10 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
             </div>
             <div className="relative mt-4 h-px bg-goldline/25">
               <motion.span
-                className="absolute inset-y-0 left-0 h-px bg-gradient-to-r from-oldgold via-champagne to-goldline"
-                animate={{ width: `${ratio * 100}%` }}
-                transition={{ duration: 1.1, ease: SILK }}
+                className="absolute inset-0 origin-left bg-gradient-to-r from-oldgold via-champagne to-goldline"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: ratio }}
+                transition={{ duration: 0.4, ease: SILK }}
               />
             </div>
             {answered && (
@@ -649,7 +653,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
 
           {ranked.length === 0 ? (
             <div className="mt-14 flex flex-col items-center border border-goldline/25 bg-ink/25 px-8 py-16 text-center">
-              <Hummingbird pose="hover" beat="calm" sparkle glow flow className="w-36" strokeWidth={0.95} />
+              <Hummingbird pose="hover" beat="calm" sparkle glow className="w-36" strokeWidth={0.95} />
               <h3 className="mt-7 font-serif text-[2rem] leading-tight text-ivory">El salón guarda silencio</h3>
               <p className="mt-3 max-w-md font-serif text-[1.2rem] italic leading-relaxed text-silk/80">
                 Ninguna pieza reúne a la vez esas familias, ese destinatario y esa inversión. Retire un capítulo de su ficha
@@ -683,7 +687,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
                     initial={{ opacity: 0, y: 22 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -14 }}
-                    transition={{ duration: 0.85, ease: SILK, delay: (i % REVEAL_STEP) * 0.09 }}
+                    transition={{ duration: 0.45, ease: SILK, delay: (i % REVEAL_STEP) * 0.06 }}
                   >
                     <div className="mb-2.5 flex items-baseline gap-3">
                       <span className="font-display text-[0.72rem] tracking-[0.2em] text-goldline">{String(i + 1).padStart(2, "0")}</span>
@@ -692,7 +696,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
                         <>
                           <span className="eyebrow text-[0.46rem] text-goldline/85">Afinidad {Math.round(score)} %</span>
                           <span className="relative h-[3px] w-14 bg-goldline/20">
-                            <motion.span className="absolute inset-y-0 left-0 bg-champagne" initial={{ width: 0 }} animate={{ width: `${score}%` }} transition={{ duration: 1.1, ease: SILK, delay: 0.2 }} />
+                            <motion.span className="absolute inset-0 origin-left bg-champagne" initial={{ scaleX: 0 }} animate={{ scaleX: score / 100 }} transition={{ duration: 0.5, ease: SILK, delay: 0.1 }} />
                           </span>
                         </>
                       ) : (
@@ -726,7 +730,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
             <div className="mt-12 flex flex-col items-center gap-3">
               <button
                 onClick={() => setVisible((v) => v + REVEAL_STEP)}
-                className="eyebrow min-h-14 border border-goldline/60 px-9 text-[0.58rem] text-goldline transition-all duration-500 hover:bg-goldline hover:text-ink"
+                className="eyebrow min-h-14 border border-goldline/60 px-9 text-[0.58rem] text-goldline transition-[color,background-color,border-color,opacity,transform] duration-200 hover:bg-goldline hover:text-ink"
               >
                 Revelar {Math.min(REVEAL_STEP, ranked.length - visible)} fragancias más
               </button>

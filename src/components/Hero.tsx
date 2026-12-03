@@ -11,7 +11,7 @@ const WORD = "ESSENTIA".split("");
 
 export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; onNews: () => void; onAtelier: () => void }) {
   const ref = useRef<HTMLElement>(null);
-  const progress = useTimedProgress(4.6, 0.25);
+  const progress = useTimedProgress(2.4, 0.15);
   const reduceMotion = useReducedMotion();
   const [sceneIdx, setSceneIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -24,7 +24,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
     if (paused || reduceMotion) return;
     const t = window.setInterval(() => {
       setSceneIdx((i) => (i + 1) % HERO_SCENERY_THEMES.length);
-    }, 7800);
+    }, 15000);
     return () => window.clearInterval(t);
   }, [paused, reduceMotion]);
 
@@ -39,7 +39,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
       {/* Sol Art Deco de fondo */}
       <motion.div
         style={{ scale: raysScale }}
-        className="pointer-events-none absolute left-1/2 top-[44%] -z-10 h-[max(125vmax,1100px)] w-[max(125vmax,1100px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.5] [mask-image:radial-gradient(circle,#000_16%,transparent_60%)]"
+        className="pointer-events-none absolute left-1/2 top-[44%] -z-10 h-[max(125vmax,1100px)] w-[max(125vmax,1100px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.32] [mask-image:radial-gradient(circle,#000_16%,transparent_60%)]"
         aria-hidden
       >
         <div className="h-full w-full">
@@ -47,26 +47,28 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
         </div>
       </motion.div>
 
-      {/* Baño de color real + fresco panorámico del universo olfativo */}
+      {/* Baño de color real + fresco panorámico del universo olfativo.
+          Fundido simultáneo (sin mode="wait"): la escena anterior salía mientras
+          entraba la nueva, así el relevo completo baja de ~3.4 s a ~1.2 s. */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           <motion.div
             key={`wash-${currentScene.family}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 1.8, ease: SILK }}
+            transition={{ duration: reduceMotion ? 0 : 1.2, ease: SILK }}
             className="h-full w-full"
             style={{ backgroundImage: SCENERY_TONES[currentScene.family].wash }}
           />
         </AnimatePresence>
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           <motion.div
             key={currentScene.family}
             initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 1.6, ease: SILK }}
+            transition={{ duration: reduceMotion ? 0 : 1.2, ease: SILK }}
             className="absolute inset-0 h-full w-full opacity-85"
           >
             <BackdropScenery family={currentScene.family} />
@@ -74,7 +76,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
         </AnimatePresence>
         {/* velo de atmósfera para las familias oscuras: tinte lavanda/arena que conserva su carácter */}
         <div
-          className="absolute inset-0 transition-opacity duration-[1600ms]"
+          className="absolute inset-0 transition-opacity duration-[900ms]"
           style={{
             backgroundColor:
               currentScene.family === "oud"
@@ -109,7 +111,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
           className="eyebrow mb-4 text-[0.62rem] text-gilt"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.6, ease: SILK, delay: 0.6 }}
+          transition={{ duration: 0.8, ease: SILK, delay: 0.1 }}
         >
           Kiosco digital · Alta perfumería
         </motion.p>
@@ -136,9 +138,8 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
                 direction={sceneIdx % 2 === 0 ? "left" : "right"}
                 sparkle
                 glow
-                flow
                 accent={SCENERY_TONES[currentScene.family].accent}
-                className="w-full drop-shadow-[0_18px_30px_rgba(4,99,7,0.18)]"
+                className="w-full"
                 strokeWidth={0.8}
                 title="Colibrí esmeralda, emblema de Krem Essentia"
               />
@@ -151,7 +152,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
           className="mt-4 flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.6, ease: SILK, delay: 1.4 }}
+          transition={{ duration: 0.8, ease: SILK, delay: 0.5 }}
         >
           <div className="flex flex-wrap items-center justify-center gap-1.5 px-2" role="tablist" aria-label="Paisajes olfativos del colibrí">
             {HERO_SCENERY_THEMES.map((sc, i) => {
@@ -166,7 +167,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
                     setPaused(true);
                   }}
                   className={cn(
-                    "group relative inline-flex min-h-8 items-center gap-2 overflow-hidden border px-3 py-1.5 transition-all duration-500",
+                    "group relative inline-flex min-h-8 items-center gap-2 overflow-hidden border px-3 py-1.5 transition-colors duration-200",
                     active
                       ? "border-ink bg-ink text-goldline shadow-[0_8px_20px_-12px_rgba(44,37,25,0.75)]"
                       : "border-oldgold/45 bg-ivory/75 text-bronze hover:border-champagne hover:bg-alabaster hover:text-ink"
@@ -175,7 +176,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
                   <FamilyIcon
                     id={sc.family}
                     size={13}
-                    className={cn("transition-opacity duration-500", active ? "opacity-95" : "opacity-55 group-hover:opacity-90")}
+                    className={cn("transition-opacity duration-200", active ? "opacity-95" : "opacity-55 group-hover:opacity-90")}
                   />
                   <span className="eyebrow text-[0.52rem] tracking-[0.22em]">{sc.short}</span>
                   {active && !paused && !reduceMotion && (
@@ -196,7 +197,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.6, ease: SILK }}
+              transition={{ duration: 0.4, ease: SILK }}
               className="font-serif text-[0.95rem] italic text-gilt"
             >
               {currentScene.title} — <span className="text-bronze/85">{currentScene.subtitle}</span>
@@ -210,7 +211,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
             className="flex items-center justify-center gap-5"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.8, ease: SILK, delay: 1.6 }}
+            transition={{ duration: 0.6, ease: SILK, delay: 0.65 }}
             aria-hidden
           >
             <span className="h-px w-12 bg-oldgold/50 sm:w-20" />
@@ -228,7 +229,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
                 className="inline-block"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.5, ease: SILK, delay: 1.9 + i * 0.12 }}
+                transition={{ duration: 0.7, ease: SILK, delay: 0.8 + i * 0.05 }}
               >
                 {ch}
               </motion.span>
@@ -240,7 +241,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
           className="mt-2.5 font-serif text-[clamp(1.12rem,2.5vmin,1.65rem)] italic text-bronze"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.8, ease: SILK, delay: 2.8 }}
+          transition={{ duration: 0.6, ease: SILK, delay: 1.3 }}
         >
           El aroma es un vuelo breve que la memoria hace eterno
         </motion.p>
@@ -253,17 +254,17 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
           className="mt-4 flex flex-wrap items-center justify-center gap-4"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.6, ease: SILK, delay: 3.2 }}
+          transition={{ duration: 0.8, ease: SILK, delay: 1.5 }}
         >
           <button
             onClick={onExplore}
-            className="eyebrow min-h-14 border border-ink bg-ink px-9 text-[0.64rem] text-goldline transition-all duration-500 hover:bg-umber hover:shadow-[0_14px_34px_-14px_rgba(44,37,25,0.8)]"
+            className="eyebrow min-h-14 border border-ink bg-ink px-9 text-[0.64rem] text-goldline transition-colors duration-200 hover:bg-umber"
           >
             Explorar fragancias
           </button>
           <button
             onClick={onNews}
-            className="eyebrow min-h-14 border border-oldgold/70 bg-ivory/50 px-9 text-[0.64rem] text-ink transition-all duration-500 hover:border-champagne hover:bg-alabaster"
+            className="eyebrow min-h-14 border border-oldgold/70 bg-ivory/50 px-9 text-[0.64rem] text-ink transition-colors duration-200 hover:border-champagne hover:bg-alabaster"
           >
             Nuevos lanzamientos
           </button>
@@ -274,7 +275,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
           className="group mt-5 inline-flex items-center gap-2.5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.6, ease: SILK, delay: 3.5 }}
+          transition={{ duration: 0.8, ease: SILK, delay: 1.7 }}
         >
           <span className="h-px w-8 bg-oldgold/40 transition-colors group-hover:bg-champagne" />
           <span className="eyebrow text-[0.56rem] text-umber/85 underline decoration-oldgold/40 underline-offset-4 transition-colors group-hover:text-ink">
@@ -291,7 +292,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
         className="absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.8, delay: 3.6 }}
+        transition={{ duration: 0.6, delay: 1.9 }}
       >
         <span className="eyebrow whitespace-nowrap text-[0.54rem] text-umber/90">
           <span className="hidden sm:inline">Deslice para descubrir el universo olfativo</span>

@@ -71,7 +71,7 @@ function Chip({
       aria-pressed={active}
       disabled={empty}
       className={cn(
-        "eyebrow chip-focus group inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap border px-3.5 text-[0.56rem] transition-all duration-500",
+        "eyebrow chip-focus group inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap border px-3.5 text-[0.56rem] transition-[color,background-color,border-color,opacity,transform] duration-200",
         active
           ? "border-ink bg-ink text-goldline shadow-[0_8px_20px_-10px_rgba(44,37,25,0.6)]"
           : "border-oldgold/45 bg-ivory/60 text-bronze hover:border-champagne hover:bg-alabaster",
@@ -93,7 +93,7 @@ const ChipSep = () => <span aria-hidden className="mx-1.5 h-5 w-px shrink-0 bg-o
 
 function BrandHeader({ brand, total }: { brand: Brand; total: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const progress = useDrawIn(ref, { duration: 2 });
+  const progress = useDrawIn(ref, { duration: 1.2 });
   const cat = CATEGORIES.find((c) => c.id === brand.category)!;
   return (
     <div ref={ref} className="group flex items-start justify-between gap-6">
@@ -168,7 +168,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
     if (!el) return;
     const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 168);
     const lenis = getLenis();
-    if (lenis) lenis.scrollTo(y, { duration: 1.7, easing: (t: number) => 1 - Math.pow(1 - t, 4) });
+    if (lenis) lenis.scrollTo(y, { duration: 1.0, easing: (t: number) => 1 - Math.pow(1 - t, 4) });
     else window.scrollTo({ top: y, behavior: "smooth" });
   };
   const scrollToVitrineIfNeeded = () => {
@@ -230,7 +230,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
           </p>
           <button
             onClick={onOpenAtelier}
-            className="group mt-7 inline-flex min-h-14 items-center gap-3.5 border border-oldgold/60 bg-ivory/60 px-7 text-ink transition-all duration-500 hover:border-champagne hover:bg-ink hover:text-goldline"
+            className="group mt-7 inline-flex min-h-14 items-center gap-3.5 border border-oldgold/60 bg-ivory/60 px-7 text-ink transition-[color,background-color,border-color,opacity,transform] duration-200 hover:border-champagne hover:bg-ink hover:text-goldline"
           >
             <FlaskIcon size={20} />
             <span className="eyebrow text-[0.6rem]">
@@ -241,7 +241,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
 
         {/* Barra de control persistente */}
         <div className="z-30 mt-12 sm:sticky sm:top-16">
-          <div className="border-y border-goldline/45 bg-ivory/85 shadow-[0_18px_44px_-32px_rgba(44,37,25,0.55)] backdrop-blur-md">
+          <div className="border-y border-goldline/45 bg-ivory/95 shadow-[0_18px_44px_-32px_rgba(44,37,25,0.55)]">
             <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6">
               {/* Buscador con sugerencias vivas */}
               <SearchField
@@ -258,7 +258,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
                   aria-selected={mode === "galeria"}
                   onClick={() => setMode("galeria")}
                   className={cn(
-                    "eyebrow flex items-center gap-2.5 px-4 text-[0.56rem] transition-colors duration-500",
+                    "eyebrow flex items-center gap-2.5 px-4 text-[0.56rem] transition-colors duration-200",
                     mode === "galeria" ? "bg-ink text-goldline" : "text-bronze hover:text-ink"
                   )}
                 >
@@ -269,7 +269,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
                   aria-selected={mode === "casas"}
                   onClick={() => setMode("casas")}
                   className={cn(
-                    "eyebrow flex items-center gap-2.5 px-4 text-[0.56rem] transition-colors duration-500",
+                    "eyebrow flex items-center gap-2.5 px-4 text-[0.56rem] transition-colors duration-200",
                     mode === "casas" ? "bg-ink text-goldline" : "text-bronze hover:text-ink"
                   )}
                 >
@@ -297,13 +297,13 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
                   onClick={() => setIndexOpen((v) => !v)}
                   aria-expanded={indexOpen}
                   className={cn(
-                    "eyebrow flex h-12 items-center gap-2.5 border px-4 text-[0.56rem] transition-all duration-500",
+                    "eyebrow flex h-12 items-center gap-2.5 border px-4 text-[0.56rem] transition-[color,background-color,border-color,opacity,transform] duration-200",
                     indexOpen ? "border-ink bg-ink text-goldline" : "border-oldgold/50 bg-ivory/70 text-bronze hover:border-champagne"
                   )}
                 >
                   <DiamondIcon size={6} className="text-champagne" />
                   Índice de casas
-                  <ChevronIcon size={13} className={cn("transition-transform duration-500", indexOpen && "rotate-180")} />
+                  <ChevronIcon size={13} className={cn("transition-transform duration-200", indexOpen && "rotate-180")} />
                 </button>
                 <AnimatePresence>
                   {indexOpen && (
@@ -312,7 +312,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.45, ease: SILK }}
-                      className="absolute right-0 top-[calc(100%+10px)] z-50 max-h-[58svh] w-[min(88vw,360px)] overflow-y-auto border border-oldgold/55 bg-ivory/97 p-2 shadow-[0_30px_70px_-30px_rgba(44,37,25,0.7)] backdrop-blur-md"
+                      className="absolute right-0 top-[calc(100%+10px)] z-50 max-h-[58svh] w-[min(88vw,360px)] overflow-y-auto border border-oldgold/55 bg-ivory p-2 shadow-[0_30px_70px_-30px_rgba(44,37,25,0.7)]"
                     >
                       <p className="px-3 pb-1 pt-2 font-serif text-lg italic text-bronze">Saltar directamente a una casa</p>
                       {CATEGORIES.map((cat) => (
@@ -393,7 +393,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
         <div ref={vitrineRef} className="scroll-mt-44">
           {results.length === 0 ? (
             <div className="mx-auto mt-14 flex max-w-lg flex-col items-center text-center">
-              <Hummingbird pose="hover" beat="calm" sparkle glow flow className="w-40" strokeWidth={0.95} />
+              <Hummingbird pose="hover" beat="calm" sparkle glow className="w-40" strokeWidth={0.95} />
               <h3 className="mt-6 font-serif text-3xl text-ink">Ninguna fragancia responde aún</h3>
               <p className="mt-3 font-serif text-xl italic text-bronze">
                 Pruebe con otra nota, una sensación distinta o retire alguno de los filtros para ampliar el recorrido.
@@ -423,7 +423,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.85, ease: SILK }}
+                  transition={{ duration: 0.45, ease: SILK }}
                   className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
                 >
                   {results.slice((safePage - 1) * perPage, safePage * perPage).map((p, i) => (
@@ -463,7 +463,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
                             onClick={() => setBrandId(b.id)}
                             aria-current={brandId === b.id}
                             className={cn(
-                              "group flex shrink-0 items-baseline justify-between gap-4 border-l-2 px-4 py-2.5 text-left transition-all duration-500 lg:w-full lg:py-3",
+                              "group flex shrink-0 items-baseline justify-between gap-4 border-l-2 px-4 py-2.5 text-left transition-[color,background-color,border-color,opacity,transform] duration-200 lg:w-full lg:py-3",
                               brandId === b.id
                                 ? "border-champagne bg-gradient-to-r from-champagne/15 to-transparent"
                                 : "border-oldgold/25 hover:border-oldgold/60 hover:bg-alabaster/60"
@@ -492,7 +492,7 @@ export function Explorer({ onOpen, onOpenAtelier }: { onOpen: (p: Perfume) => vo
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -14 }}
-                    transition={{ duration: 0.85, ease: SILK }}
+                    transition={{ duration: 0.45, ease: SILK }}
                   >
                     {salonBrand ? (
                       <>

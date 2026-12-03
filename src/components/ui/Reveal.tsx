@@ -20,7 +20,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 1.2, ease: SILK, delay }}
+      transition={{ duration: 0.6, ease: SILK, delay }}
     >
       {children}
     </motion.div>
@@ -53,8 +53,8 @@ export function Whisper({
           key={i}
           className="inline-block whitespace-pre"
           variants={{
-            hidden: { opacity: 0, filter: "blur(7px)", y: 6 },
-            show: { opacity: 1, filter: "blur(0px)", y: 0, transition: { duration: 1.1, ease: SILK } },
+            hidden: { opacity: 0, y: 8 },
+            show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: SILK } },
           }}
         >
           {w}

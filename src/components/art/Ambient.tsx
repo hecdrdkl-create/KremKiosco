@@ -200,8 +200,12 @@ function buildParticles(family: FamilyId, width: number, height: number, seed: n
     out.push(base);
   };
 
-  for (let i = 0; i < p.count; i++) push(p.rise, pick(p.shapes), i);
-  for (let i = 0; i < p.accentCount; i++) push(p.accent, pick(p.accentShapes), i + p.count);
+  // Densidad recortada ~35 %: bastaba con ~16 partículas por escena para leer
+  // la atmósfera; cada una es un SVG animado en bucle dentro del panorama.
+  const nMain = Math.max(4, Math.round(p.count * 0.65));
+  const nAccent = Math.max(3, Math.round(p.accentCount * 0.65));
+  for (let i = 0; i < nMain; i++) push(p.rise, pick(p.shapes), i);
+  for (let i = 0; i < nAccent; i++) push(p.accent, pick(p.accentShapes), i + nMain);
   return out;
 }
 

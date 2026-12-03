@@ -208,23 +208,10 @@ export const FlaskIcon = (p: IP) => (
   </Icon>
 );
 
-export const TagIcon = (p: IP) => (
-  <Icon {...p}>
-    <path d="M5 5 H16 L27 16 L16 27 L5 16 Z" />
-    <circle cx="10.5" cy="10.5" r="1.5" />
-  </Icon>
-);
-
 export const SparklesIcon = (p: IP) => (
   <Icon {...p}>
     <path d="M16 4 L17.6 12.4 L26 14 L17.6 15.6 L16 24 L14.4 15.6 L6 14 L14.4 12.4 Z" />
     <path d="M24 22 L24.7 25.3 L28 26 L24.7 26.7 L24 30 L23.3 26.7 L20 26 L23.3 25.3 Z" />
-  </Icon>
-);
-
-export const ArrowLeftIcon = (p: IP) => (
-  <Icon {...p}>
-    <path d="M28 16 H5 M12 9 L5 16 L12 23" />
   </Icon>
 );
 
@@ -355,4 +342,131 @@ export function FamilyIcon({ id, ...p }: { id: FamilyId } & IP) {
         </Icon>
       );
   }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Glifos de notas olfativas: mismo lenguaje lineal (32 × 32, trazo fino),
+   en currentColor. Sustituyen a los emojis del sistema, que rompían la
+   armonía monocroma de la iconografía Art Deco.                            */
+/* ------------------------------------------------------------------------ */
+
+export type NoteKind =
+  | "citrus"
+  | "rose"
+  | "floral"
+  | "wood"
+  | "oud"
+  | "vanilla"
+  | "coffee"
+  | "sweet"
+  | "spice"
+  | "fruit"
+  | "marine"
+  | "herb"
+  | "musk"
+  | "amber"
+  | "tobacco";
+
+const NOTE_GLYPHS: Record<NoteKind, ReactNode> = {
+  // Cítrico: rodaja con gajos
+  citrus: (
+    <>
+      <circle cx="16" cy="16" r="10" />
+      <path d="M16 6 V26 M6 16 H26 M9 9 L23 23 M23 9 L9 23" />
+    </>
+  ),
+  // Rosa: espiral de pétalo
+  rose: <path d="M16 16 a2.6 2.6 0 1 1 2.6 -2.6 a5.4 5.4 0 1 1 -5.4 5.4 a8.4 8.4 0 1 1 8.4 -8.4" />,
+  // Floral: corona de cinco pétalos
+  floral: (
+    <>
+      <circle cx="16" cy="16" r="3" />
+      <circle cx="16" cy="8" r="3.4" />
+      <circle cx="8.4" cy="13.5" r="3.4" />
+      <circle cx="11.3" cy="22.5" r="3.4" />
+      <circle cx="20.7" cy="22.5" r="3.4" />
+      <circle cx="23.6" cy="13.5" r="3.4" />
+    </>
+  ),
+  // Madera: anillos de tronco
+  wood: (
+    <>
+      <circle cx="16" cy="16" r="10" />
+      <circle cx="16" cy="16" r="6" />
+      <circle cx="16" cy="16" r="2.2" />
+    </>
+  ),
+  // Oud: nodo de agar con veta
+  oud: (
+    <>
+      <path d="M10 12 L17 7 L25 11 L25 20 L17 26 L9 21 Z" />
+      <path d="M13 13.5 L21 18" />
+    </>
+  ),
+  // Vainilla: vaina con nervio
+  vanilla: (
+    <>
+      <path d="M10 26 C10 15 18 8 24 6 C23 14 17 22 10 26 Z" />
+      <path d="M10 26 C14 20 19 12 24 6" />
+    </>
+  ),
+  // Café: taza con asa
+  coffee: (
+    <>
+      <path d="M7 13 H22 V20 A5 5 0 0 1 17 25 H12 A5 5 0 0 1 7 20 Z" />
+      <path d="M22 15 H24.5 A3.2 3.2 0 0 1 24.5 21.5 H22" />
+      <path d="M13 9 V6 M18 9 V6" />
+    </>
+  ),
+  // Dulce / gourmand: gota de néctar
+  sweet: <path d="M16 5 C20 12 24 15 24 19.5 A8 8 0 0 1 8 19.5 C8 15 12 12 16 5 Z" />,
+  // Especias: estrella de cuatro puntas
+  spice: <path d="M16 4 L18.4 13.6 L28 16 L18.4 18.4 L16 28 L13.6 18.4 L4 16 L13.6 13.6 Z" />,
+  // Fruta: pomo con hoja
+  fruit: (
+    <>
+      <circle cx="16" cy="19" r="8" />
+      <path d="M16 11 V6" />
+      <path d="M16 8 Q20 4 24 5 Q22 9 16 8" />
+    </>
+  ),
+  // Marina: doble oleaje
+  marine: <path d="M4 12 Q10 7 16 12 T28 12 M4 20 Q10 15 16 20 T28 20" />,
+  // Hierba: ramillete con dos hojas
+  herb: (
+    <>
+      <path d="M16 27 V7" />
+      <path d="M16 13 C12 13 9.5 10.5 9 6.5 C13.5 6.5 16 9 16 13 Z" />
+      <path d="M16 18 C20 18 22.5 15.5 23 11.5 C18.5 11.5 16 14 16 18 Z" />
+    </>
+  ),
+  // Almizcle: nube empolvada
+  musk: <path d="M9 23 A5 5 0 0 1 9.8 13 A7 7 0 0 1 23 12.5 A5 5 0 0 1 23 23 Z" />,
+  // Ámbar / resina: rombo facetado
+  amber: (
+    <>
+      <path d="M16 4 L27 16 L16 28 L5 16 Z" />
+      <path d="M5 16 H27" />
+    </>
+  ),
+  // Tabaco / cuero: hoja con nervio central
+  tobacco: (
+    <>
+      <path d="M8 24 C8 13 16 7 25 7 C25 18 17 24 8 24 Z" />
+      <path d="M8 24 C13 19 19 13 25 7" />
+    </>
+  ),
+};
+
+export function NoteGlyph({
+  kind,
+  size = 16,
+  strokeWidth = 1.8,
+  className,
+}: IP & { kind: NoteKind }) {
+  return (
+    <Icon size={size} strokeWidth={strokeWidth} className={className}>
+      {NOTE_GLYPHS[kind]}
+    </Icon>
+  );
 }

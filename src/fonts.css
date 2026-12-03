@@ -1,0 +1,66 @@
+/*
+  Fuentes empaquetadas — sólo woff2 (todo navegador de kiosco lo soporta).
+  Se declaran a mano en lugar de usar el CSS de @fontsource porque ése
+  referencia también el .woff legado, que vite-plugin-singlefile incrusta
+  en base64 y duplicaba ~300 KB en el HTML final.
+  Pesos declarados = los que la interfaz usa de verdad:
+    · Cinzel Decorative 400      → títulos display (font-display)
+    · Cormorant Garamond 400/500 + itálicas 400 → serif editorial
+    · Jost 300/400/500           → sans de interfaz (body, eyebrow, font-light)
+*/
+
+@font-face {
+  font-family: "Cinzel Decorative";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/cinzel-decorative/files/cinzel-decorative-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url("../node_modules/@fontsource/jost/files/jost-latin-300-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("../node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2") format("woff2");
+}

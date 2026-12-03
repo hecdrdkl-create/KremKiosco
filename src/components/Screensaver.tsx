@@ -11,7 +11,7 @@ const SLIDE_MS = 11000;
 const GRACE_MS = 900;
 
 function Slide({ perfume, step }: { perfume: Perfume; step: number }) {
-  const progress = useTimedProgress(3.8, 0.35);
+  const progress = useTimedProgress(2.4, 0.2);
   const brand = brandOf(perfume);
   const category = categoryOf(perfume);
   const family = familyOf(perfume);
@@ -19,7 +19,7 @@ function Slide({ perfume, step }: { perfume: Perfume; step: number }) {
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: 14 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 1.5, ease: SILK, delay },
+    transition: { duration: 0.5, ease: SILK, delay },
   });
 
   return (
@@ -27,13 +27,13 @@ function Slide({ perfume, step }: { perfume: Perfume; step: number }) {
       className="absolute inset-0 flex flex-col items-center justify-center gap-[3vh] px-[7vw] pb-[10vh] pt-[16vh] wide:flex-row wide:gap-[6vw] wide:px-[9vw] wide:pt-[13vh]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, filter: "blur(8px)" }}
-      transition={{ duration: 1.5, ease: SILK }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5, ease: SILK }}
     >
       <div className="relative w-[min(58vw,calc(34svh*0.75))] shrink-0 wide:w-[min(32vw,calc(66svh*0.75))]">
         {showPerched && (
           <div
-            className="pointer-events-none absolute left-[80%] top-[12.2%] z-20 w-[25%] drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)]"
+            className="pointer-events-none absolute left-[80%] top-[12.2%] z-20 w-[25%]"
             style={{ transform: "translate(-55%, -82.3%) rotate(14deg)" }}
           >
             <Hummingbird progress={progress} pose="perched" direction="left" strokeWidth={1.15} className="w-full" />
@@ -45,7 +45,7 @@ function Slide({ perfume, step }: { perfume: Perfume; step: number }) {
       </div>
 
       <div className="max-w-[46rem] text-center wide:text-left">
-        <motion.p {...fade(0.9)} className="eyebrow flex flex-wrap items-center justify-center gap-x-3 text-[clamp(0.6rem,1.4vmin,0.85rem)] text-goldline wide:justify-start">
+        <motion.p {...fade(0.2)} className="eyebrow flex flex-wrap items-center justify-center gap-x-3 text-[clamp(0.6rem,1.4vmin,0.85rem)] text-goldline wide:justify-start">
           <span>{brand.name}</span>
           <DiamondIcon size={6} className="text-champagne" />
           <span>{category.label}</span>
@@ -54,22 +54,22 @@ function Slide({ perfume, step }: { perfume: Perfume; step: number }) {
           )}
         </motion.p>
         <motion.h2
-          {...fade(1.2)}
+          {...fade(0.35)}
           className="mt-[1.4vh] font-serif text-[clamp(2.4rem,7vmin,6rem)] font-medium leading-[0.95] tracking-tight text-ivory"
         >
           {perfume.name}
         </motion.h2>
-        <motion.p {...fade(1.6)} className="gold-text-light mt-[1.4vh] font-serif text-[clamp(1.2rem,3vmin,2.2rem)] italic leading-snug">
+        <motion.p {...fade(0.5)} className="gold-text-light mt-[1.4vh] font-serif text-[clamp(1.2rem,3vmin,2.2rem)] italic leading-snug">
           {perfume.tagline}
         </motion.p>
         <motion.p
-          {...fade(2.1)}
+          {...fade(0.65)}
           className="mt-[2.4vh] font-serif text-[clamp(1.05rem,2.3vmin,1.7rem)] italic leading-[1.45] text-silk/90"
         >
           {perfume.story}
         </motion.p>
 
-        <motion.div {...fade(2.7)} className="mt-[3vh] grid grid-cols-3 gap-4 border-y border-goldline/25 py-[2vh] text-left">
+        <motion.div {...fade(0.8)} className="mt-[3vh] grid grid-cols-3 gap-4 border-y border-goldline/25 py-[2vh] text-left">
           {(
             [
               ["Salida", perfume.notes.top],
@@ -84,7 +84,7 @@ function Slide({ perfume, step }: { perfume: Perfume; step: number }) {
           ))}
         </motion.div>
 
-        <motion.ul {...fade(3.1)} className="mt-[2.2vh] flex flex-wrap justify-center gap-2 wide:justify-start">
+        <motion.ul {...fade(0.95)} className="mt-[2.2vh] flex flex-wrap justify-center gap-2 wide:justify-start">
           <li className="eyebrow border border-goldline bg-goldline px-3 py-1.5 text-[clamp(0.5rem,1.1vmin,0.68rem)] text-ink">{family.label}</li>
           {perfume.accords.slice(0, 3).map((a) => (
             <li key={a.name} className="eyebrow border border-goldline/40 px-3 py-1.5 text-[clamp(0.5rem,1.1vmin,0.68rem)] text-silk">
@@ -104,7 +104,7 @@ function Slide({ perfume, step }: { perfume: Perfume; step: number }) {
 export function Screensaver({ onExit }: { onExit: () => void }) {
   const [idx, setIdx] = useState(0);
   const orders = useRef<Perfume[][]>([]);
-  const frameProgress = useTimedProgress(5.5, 0.2);
+  const frameProgress = useTimedProgress(3.5, 0.2);
   const n = PERFUMES.length;
 
   const cycle = Math.floor(idx / n);
@@ -181,8 +181,8 @@ export function Screensaver({ onExit }: { onExit: () => void }) {
       aria-label="Pantalla de espera. Toque la pantalla para continuar."
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.04, filter: "blur(12px)", pointerEvents: "none" }}
-      transition={{ duration: 1.6, ease: SILK }}
+      exit={{ opacity: 0, scale: 1.03, pointerEvents: "none" }}
+      transition={{ duration: 0.6, ease: SILK }}
     >
       {/* Sol lento */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[max(140vmax,1100px)] w-[max(140vmax,1100px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.2] [mask-image:radial-gradient(circle,#000_14%,transparent_55%)]">
@@ -196,14 +196,15 @@ export function Screensaver({ onExit }: { onExit: () => void }) {
         <span
           key={i}
           aria-hidden
-          className="pointer-events-none absolute rounded-full bg-goldline"
+          className="hb-dust pointer-events-none absolute rounded-full bg-goldline"
           style={{
             left: `${d.left}%`,
             top: `${d.top}%`,
             width: d.size,
             height: d.size,
             opacity: 0,
-            animation: `dust ${d.dur}s ease-in-out ${d.delay}s infinite`,
+            ["--dur" as string]: `${d.dur}s`,
+            ["--del" as string]: `${d.delay}s`,
           }}
         />
       ))}
@@ -229,9 +230,9 @@ export function Screensaver({ onExit }: { onExit: () => void }) {
         <div className="h-px w-[min(280px,50vw)] bg-goldline/20">
           <motion.div
             key={idx}
-            className="h-full bg-champagne"
-            initial={{ width: 0 }}
-            animate={{ width: "100%" }}
+            className="h-full w-full origin-left bg-champagne"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
             transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
           />
         </div>

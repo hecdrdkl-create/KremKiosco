@@ -2,7 +2,10 @@ import { motion } from "motion/react";
 import { SILK } from "../../lib/draw";
 import { cn } from "../../utils/cn";
 
-/** Barra fina dorada con marcador en rombo (vista de tarjeta). */
+/** Barra fina dorada con marcador en rombo (vista de tarjeta).
+ *  El relleno crece con scaleX (transform, sin reflow) y el rombo aparece
+ *  ya situado en su posición final: animar `width`/`left` recalcularía el
+ *  layout en cada fotograma. */
 export function Meter({
   label,
   value,
@@ -23,18 +26,19 @@ export function Meter({
       </div>
       <div className={cn("relative h-[2px] w-full", light ? "bg-goldline/25" : "bg-oldgold/25")}>
         <motion.div
-          className="absolute left-0 top-0 h-full bg-gradient-to-r from-oldgold to-champagne"
-          initial={{ width: 0 }}
-          whileInView={{ width: pct }}
+          className="absolute inset-0 origin-left bg-gradient-to-r from-oldgold to-champagne"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: value / 10 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.8, ease: SILK, delay: 0.3 }}
+          transition={{ duration: 0.7, ease: SILK, delay: 0.15 }}
         />
         <motion.span
           className="absolute -top-[3px] h-2 w-2 -translate-x-1/2 rotate-45 bg-champagne"
-          initial={{ left: 0, opacity: 0 }}
-          whileInView={{ left: pct, opacity: 1 }}
+          style={{ left: pct }}
+          initial={{ opacity: 0, scale: 0.4 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.8, ease: SILK, delay: 0.3 }}
+          transition={{ duration: 0.4, ease: SILK, delay: 0.55 }}
         />
       </div>
     </div>
@@ -54,7 +58,7 @@ export function TickMeter({ value, className }: { value: number; className?: str
             initial={{ opacity: 0, scale: 0.4 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: SILK, delay: 0.15 + i * 0.09 }}
+            transition={{ duration: 0.4, ease: SILK, delay: 0.05 + i * 0.045 }}
           />
         );
       })}

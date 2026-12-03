@@ -2,11 +2,13 @@ import Lenis from "lenis";
 
 let instance: Lenis | null = null;
 
-/** Desplazamiento sedoso (inercia suave) para toda la página. */
+/** Desplazamiento sedoso (inercia suave) para toda la página.
+ *  lerp 0.12: la inercia anterior (0.085) se percibía como "freno" al hacer
+ *  scroll; 0.12 conserva la suavidad sin retrasar la respuesta al dedo. */
 export function createLenis(): () => void {
   const lenis = new Lenis({
-    lerp: 0.085,
-    wheelMultiplier: 0.95,
+    lerp: 0.12,
+    wheelMultiplier: 1,
     smoothWheel: true,
     touchMultiplier: 1.2,
   });
@@ -30,9 +32,11 @@ export function scrollToId(id: string, offset = -64) {
   const el = document.getElementById(id);
   if (!el) return;
   if (instance) {
+    // 1.25 s en vez de 2.4 s: un salto de sección debe sentirse decidido,
+    // no un viaje de tráiler.
     instance.scrollTo(el, {
       offset,
-      duration: 2.4,
+      duration: 1.25,
       easing: (t: number) => 1 - Math.pow(1 - t, 4),
     });
   } else {

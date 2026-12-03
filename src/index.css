@@ -38,7 +38,6 @@ body {
   background: var(--color-ivory);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
@@ -54,8 +53,10 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
+  opacity: 0.55;
+  /* Sin mix-blend-mode: el grano se compone una sola vez y queda cacheado.
+     Con multiply, cada fotograma del paralaje o del scroll obligaba a
+     recombinar la textura sobre un área de pantalla completa. */
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
@@ -74,28 +75,22 @@ body {
     linear-gradient(180deg, #1c160d 0%, #261e12 50%, #1c160d 100%);
 }
 
-/* Texto con pátina dorada */
+/* Texto con pátina dorada.
+   El brillo animado (background-position en bucle) repaintaba el texto cada
+   fotograma; el degradado metálico estático conserva el acabado de joya a
+   coste cero. */
 .gold-text {
   background-image: linear-gradient(100deg, #6e5218 0%, #9c7a26 30%, #b8912f 50%, #9c7a26 70%, #6e5218 100%);
-  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gold-sheen 9s ease-in-out infinite;
 }
 
 .gold-text-light {
   background-image: linear-gradient(100deg, #c5a059 0%, #f0dc9a 30%, #fff3c4 50%, #e6c770 70%, #c5a059 100%);
-  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: gold-sheen 9s ease-in-out infinite;
-}
-
-@keyframes gold-sheen {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 /* ── Colibrí esmeralda · sistema de vuelo joya ────────────────────────────
@@ -164,11 +159,13 @@ body {
   82% { transform: rotate(3.5deg); }
   88% { transform: rotate(-1.5deg); }
 }
+/* La gorguera iridescencia solo con opacidad: animar filter (brightness /
+   saturate) repaintaba el ave completa en cada fotograma del bucle. */
 @keyframes hb-gorget {
-  0%, 100% { opacity: 0.72; filter: brightness(1) saturate(1); }
-  28% { opacity: 1; filter: brightness(1.45) saturate(1.35); }
-  55% { opacity: 0.85; filter: brightness(1.15) saturate(1.1); }
-  78% { opacity: 0.95; filter: brightness(1.3) saturate(1.2); }
+  0%, 100% { opacity: 0.72; }
+  28% { opacity: 1; }
+  55% { opacity: 0.85; }
+  78% { opacity: 0.95; }
 }
 @keyframes hb-sheen-sweep {
   0% { transform: translateX(-110px) skewX(-18deg); opacity: 0; }
@@ -180,11 +177,6 @@ body {
   0%, 100% { opacity: 0; }
   18%, 52% { opacity: 0.26; }
   35%, 70% { opacity: 0.08; }
-}
-@keyframes hb-airflow {
-  0% { stroke-dashoffset: 0; opacity: 0; }
-  25% { opacity: 0.7; }
-  100% { stroke-dashoffset: -34; opacity: 0; }
 }
 @keyframes hb-sparkle-drift {
   0% { opacity: 0; transform: translateY(7px) scale(0.45) rotate(0deg); }
@@ -234,16 +226,12 @@ body {
   82% { transform: rotate(-2.6deg); }
   87% { transform: rotate(0deg); }
 }
-@keyframes hb-flight-wobble {
-  0%, 100% { transform: rotate(-2deg) translateY(0px) scale(1); }
-  25% { transform: rotate(2.5deg) translateY(-7px) scale(1.035); }
-  50% { transform: rotate(-1deg) translateY(-3px) scale(0.99); }
-  75% { transform: rotate(1.6deg) translateY(-9px) scale(1.02); }
-}
 
 /* Coreografía de entrada a la Cámara Olfativa (CSS, robusta y pausada):
    entrada en arco → frenada → hover estacionario sostenido → ascenso y posado.
-   El tramo 30-70% mantiene al colibrí frente a las volutas del frasco. */
+   El tramo 30-70% mantiene al colibrí frente a las volutas del frasco.
+   Duración comprimida: la coreografía completa debía caber en ~3 s para que
+   la ficha se sienta disponible rápido en el kiosco. */
 @keyframes hb-arrive {
   0%   { transform: translate(175px, -65px) rotate(-18deg) scale(1.1); opacity: 0; }
   10%  { transform: translate(96px, 12px) rotate(-6deg) scale(1.09); opacity: 1; }
@@ -256,8 +244,7 @@ body {
   100% { transform: translate(0px, 0px) rotate(14deg) scale(1); opacity: 1; }
 }
 .hb-arrive {
-  animation: hb-arrive 3.9s cubic-bezier(0.3, 0.7, 0.35, 1) 1.05s both;
-  will-change: transform, opacity;
+  animation: hb-arrive 2.6s cubic-bezier(0.3, 0.7, 0.35, 1) 0.35s both;
 }
 .hb-hover-bob {
   animation: hb-bob8 1.35s ease-in-out infinite;
@@ -271,24 +258,6 @@ body {
 .hb-nectar-ring {
   animation: hb-nectar-pulse 1.6s ease-out infinite;
 }
-/* Compatibilidad: alias de los nombres anteriores */
-@keyframes wing-near { 0%,100% { transform: rotate(0deg) scaleY(1);} 50% { transform: rotate(-7deg) scaleY(0.93);} }
-@keyframes wing-far { 0%,100% { transform: rotate(0deg) scaleY(1);} 50% { transform: rotate(5deg) scaleY(0.9);} }
-@keyframes wing-glide { 0%,100% { transform: rotate(0deg) scaleY(1);} 50% { transform: rotate(-14deg) scaleY(0.8);} }
-@keyframes hover-float {
-  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-  25% { transform: translate(3px, -5px) rotate(-1.2deg); }
-  50% { transform: translate(0px, -8px) rotate(0.4deg); }
-  75% { transform: translate(-3px, -4px) rotate(1.1deg); }
-}
-@keyframes tail-balance { 0%,100% { transform: rotate(0deg);} 50% { transform: rotate(4deg);} }
-@keyframes head-hover { 0%,100% { transform: rotate(0deg);} 50% { transform: rotate(-2deg);} }
-@keyframes perch-breathe { 0%,100% { transform: translateY(0px);} 50% { transform: translateY(-1.5px);} }
-@keyframes perch-head { 0%,54%,100% { transform: rotate(0deg);} 62%,74% { transform: rotate(-8deg);} 82%,90% { transform: rotate(4.5deg);} }
-@keyframes perch-wing { 0%,68%,100% { transform: rotate(0deg);} 75% { transform: rotate(-4.5deg);} 84% { transform: rotate(-2.5deg);} }
-@keyframes eye-blink { 0%,91%,100% { transform: scaleY(1);} 95% { transform: scaleY(0.08);} }
-@keyframes facet-irid { 0%,100% { filter: brightness(1);} 45% { filter: brightness(1.22) saturate(1.12);} }
-@keyframes sparkle-twinkle { 0%,100% { opacity: 0.15; transform: scale(0.65) rotate(0deg);} 50% { opacity: 0.92; transform: scale(1.1) rotate(45deg);} }
 @keyframes hint-drip {
   0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
   35% { opacity: 1; }
@@ -296,20 +265,24 @@ body {
   61% { transform-origin: bottom; }
   100% { transform: scaleY(0); transform-origin: bottom; opacity: 0.2; }
 }
-@keyframes dust {
-  0% { transform: translateY(0) translateX(0); opacity: 0; }
-  20% { opacity: 0.8; }
-  100% { transform: translateY(-120px) translateX(18px); opacity: 0; }
-}
 @keyframes breathe {
   0%, 100% { opacity: 0.45; }
   50% { opacity: 1; }
 }
 
+/* Volutas de néctar de la hornacina: se dibujan y se disuelven en bucle lento.
+   (Antes se animaban con GSAP; una keyframe CSS equivalente basta.) */
+@keyframes hb-wisp-dash {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 0.85; }
+  46% { stroke-dashoffset: -1; opacity: 0; }
+  100% { stroke-dashoffset: -1; opacity: 0; }
+}
 .hb-wisp {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   opacity: 0;
+  animation: hb-wisp-dash 7s ease-in-out infinite;
 }
 
 /* ── Clases del colibrí v2 ── */
@@ -350,17 +323,11 @@ body {
 .hb-ghost-near { transform-origin: 134px 102px; animation: hb-ghost-pulse var(--hb-beat, 0.66s) ease-in-out infinite; }
 .hb-ghost-far { transform-origin: 120px 96px; animation: hb-ghost-pulse var(--hb-beat, 0.66s) ease-in-out infinite reverse; }
 
-.hb-float { animation: hb-bob8 6.4s ease-in-out infinite; }
 .hb-tail { transform-origin: 182px 168px; animation: hb-tail-wag 1.65s ease-in-out infinite; }
-.hb-tail-balance { transform-origin: 180px 168px; animation: hb-tail-wag 1.65s ease-in-out infinite; }
 .hb-head-hover { transform-origin: 96px 88px; animation: hb-head-counter 3.4s ease-in-out infinite; }
 .hb-head-peek { transform-origin: 96px 88px; animation: hb-head-peek 7.5s ease-in-out infinite; }
 .hb-gorget { animation: hb-gorget 3.8s ease-in-out infinite; }
 .hb-sheen-sweep { animation: hb-sheen-sweep 6.2s ease-in-out infinite; }
-.hb-airflow {
-  stroke-dasharray: 7 9;
-  animation: hb-airflow 1.15s linear infinite;
-}
 
 .hb-perch-body { transform-origin: 132px 186px; animation: hb-perch-breathe-v2 4.4s ease-in-out infinite; }
 .hb-perch-tail { transform-origin: 182px 168px; animation: hb-perch-tail-flick 7.8s ease-in-out infinite; }
@@ -383,10 +350,52 @@ body {
 .hb-eye-blink { transform-origin: 82px 80px; animation: hb-eye-blink-v2 6.2s ease-in-out infinite; }
 .hb-eye-glint { animation: hb-glint-orbit 4.4s ease-in-out infinite; }
 .hb-beak-glint { animation: hb-beak-glint 3.1s ease-in-out infinite; }
-.hb-irid { animation: facet-irid 4.8s ease-in-out infinite; }
 .hb-sparkle { transform-box: fill-box; transform-origin: center; animation: hb-sparkle-drift 3.4s ease-in-out infinite; }
 .hb-glow-pulse { transform-origin: 120px 110px; animation: hb-glow-pulse 4.2s ease-in-out infinite; }
-.hb-flight-wobble { animation: hb-flight-wobble 1.35s ease-in-out infinite; }
+
+/* Rotación ambiental del sol Art Deco. Se aplica al <svg> completo (elemento
+   composited por el navegador) en vez de rotar grupos internos SVG. */
+@keyframes hb-sun-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.hb-sun-spin {
+  transform-origin: 50% 50%;
+  animation: hb-sun-spin 320s linear infinite;
+}
+
+/* Polvo dorado de salvapantallas y Atelier (duración/delays por variables). */
+@keyframes hb-dust-rise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-120px) translateX(18px); opacity: 0; }
+}
+.hb-dust {
+  animation: hb-dust-rise var(--dur, 8s) ease-in-out var(--del, 0s) infinite;
+}
+
+/* Feedback táctil: todo control presionable se encoge apenas al tocarlo.
+   Usa la propiedad `scale` (no `transform`) para no pisar traslados. */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active,
+  [role="tab"]:active {
+    scale: 0.975;
+  }
+}
+
+/* Salto de renderizado: las tarjetas fuera del campo visual no pintan ni
+   tickean sus animaciones internas. `auto <size>` recuerda la última medida
+   real para que la barra de desplazamiento no salte. */
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 880px;
+}
+.cv-block {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
 .hint-drip {
   animation: hint-drip 3.2s var(--ease-silk) infinite;
 }
@@ -479,7 +488,7 @@ body {
 }
 .hb-selector-progress {
   transform-origin: left center;
-  animation: hb-progress-fill 7.8s linear forwards;
+  animation: hb-progress-fill 15s linear forwards;
 }
 
 /* Papel de ficha de taller: marquilla, reglas tenues y canto impreso */
@@ -537,13 +546,14 @@ input::placeholder {
 
 @media (prefers-reduced-motion: reduce) {
   .hb-bob, .hb-pitch, .hb-pitch-fast, .hb-wing-near, .hb-wing-far, .hb-wing-tip-near, .hb-wing-tip-far,
-  .hb-wing-glide, .hb-wing-glide-far, .hb-ghost-near, .hb-ghost-far, .hb-float,
-  .hb-tail, .hb-tail-balance, .hb-head-hover, .hb-head-peek, .hb-gorget, .hb-sheen-sweep, .hb-airflow,
+  .hb-wing-glide, .hb-wing-glide-far, .hb-ghost-near, .hb-ghost-far,
+  .hb-tail, .hb-head-hover, .hb-head-peek, .hb-gorget, .hb-sheen-sweep,
   .hb-perch-body, .hb-perch-tail, .hb-perch-head, .hb-perch-wing,
-  .hb-eye-blink, .hb-eye-glint, .hb-beak-glint, .hb-irid, .hb-sparkle, .hb-glow-pulse, .hb-flight-wobble,
+  .hb-seal-wing-near, .hb-seal-wing-far,
+  .hb-eye-blink, .hb-eye-glint, .hb-beak-glint, .hb-sparkle, .hb-glow-pulse,
   .hb-arrive, .hb-hover-bob, .hb-nectar-ring,
   .hb-rise, .hb-fall, .hb-twinkle, .hb-smoke, .hb-sway, .hb-shimmer, .hb-ray-spin, .hb-breathe-body,
-  .hb-selector-progress, .gold-text, .gold-text-light, .hint-drip {
+  .hb-selector-progress, .hb-sun-spin, .hb-wisp, .hb-dust, .hint-drip {
     animation: none;
   }
 }

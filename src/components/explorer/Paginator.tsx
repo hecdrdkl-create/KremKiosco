@@ -53,7 +53,7 @@ function NavBtn({ onClick, disabled, label, children }: { onClick: () => void; d
       aria-label={label}
       title={label}
       className={cn(
-        "flex h-11 w-11 items-center justify-center border transition-all duration-500",
+        "flex h-11 w-11 items-center justify-center border transition-[color,background-color,border-color,opacity,transform] duration-200",
         disabled ? "cursor-default border-oldgold/25 text-oldgold/30" : "border-oldgold/50 text-gilt hover:bg-ink hover:text-goldline"
       )}
     >
@@ -122,7 +122,7 @@ export function Paginator({
                 aria-label={`Salón ${n}`}
                 aria-current={n === page ? "page" : undefined}
                 className={cn(
-                  "relative flex h-11 min-w-10 items-center justify-center px-1 font-serif text-[1.35rem] transition-colors duration-500",
+                  "relative flex h-11 min-w-10 items-center justify-center px-1 font-serif text-[1.35rem] transition-colors duration-200",
                   n === page ? "text-gilt" : "text-bronze/60 hover:text-ink"
                 )}
               >

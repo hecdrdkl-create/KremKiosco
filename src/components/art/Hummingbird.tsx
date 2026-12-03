@@ -1,13 +1,10 @@
-import { useId, useRef } from "react";
-import { gsap } from "gsap";
+import { useId } from "react";
 import type { MotionValue } from "motion/react";
-import { useAtelierGsap } from "../../lib/atelier-gsap";
 import { ONE } from "../../lib/draw";
 import { cn } from "../../utils/cn";
 import { DPath, Fade } from "./DPath";
 import {
   GOLD,
-  HB_AIR_TRAILS,
   HB_BEAK,
   HB_BEAK_RIDGE,
   HB_BODY,
@@ -56,8 +53,6 @@ interface Props {
   beat?: HummingbirdBeat;
   /** Halo esmeralda pulsante tras el ave. */
   glow?: boolean;
-  /** Estelas de aire tras las alas. */
-  flow?: boolean;
   /** Color de acento de la familia olfativa: tiñe el halo y la gorguera. */
   accent?: string;
   strokeWidth?: number;
@@ -76,14 +71,12 @@ function Group({
   window: [a, b],
   progress,
   strokeWidth,
-  iridescent = false,
   indices,
 }: {
   facets: Facet[];
   window: [number, number];
   progress: MotionValue<number>;
   strokeWidth: number;
-  iridescent?: boolean;
   indices?: number[];
 }) {
   const list = indices ? indices.map((i) => ({ f: facets[i], i })).filter((x) => x.f) : facets.map((f, i) => ({ f, i }));
@@ -104,7 +97,6 @@ function Group({
             fill={f.fill}
             stroke={GOLD}
             strokeWidth={strokeWidth}
-            className={iridescent && f.shimmer ? "hb-irid" : undefined}
           />
         );
       })}
@@ -152,38 +144,18 @@ export function Hummingbird({
   flutter = true,
   beat = "vivid",
   glow = false,
-  flow = false,
   accent,
   strokeWidth = 0.8,
   className,
   title,
 }: Props) {
   const uid = useId().replace(/:/g, "");
-  const svgRef = useRef<SVGSVGElement>(null);
   const activePose: HummingbirdPose = pose ?? (flutter ? "hover" : "seal");
   const isPerched = activePose === "perched";
   const isAnimated = activePose !== "seal";
   const isFlying = activePose === "hover" || activePose === "gliding";
   const beatVar = activePose === "gliding" ? "1.15s" : activePose === "seal" ? "1.4s" : BEAT_MS[beat];
   const showGlow = glow || activePose === "hover";
-  const showFlow = flow || activePose === "gliding";
-
-  useAtelierGsap(
-    svgRef,
-    () => {
-      if (!isAnimated) return;
-      const q = gsap.utils.selector(svgRef);
-      const near = q(`#${uid}-hummingbird-wings-near`);
-      const far = q(`#${uid}-hummingbird-wings-far`);
-      const tail = q(`#${uid}-hummingbird-tail`);
-      gsap.to(near, { rotation: 2.4, svgOrigin: "134 102", duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-      gsap.to(far, { rotation: -2.1, svgOrigin: "120 96", duration: 2.3, ease: "sine.inOut", yoyo: true, repeat: -1 });
-      if (tail.length) {
-        gsap.to(tail, { rotation: 1.6, svgOrigin: "182 168", duration: 3.1, ease: "sine.inOut", yoyo: true, repeat: -1 });
-      }
-    },
-    [uid, activePose]
-  );
 
   const allHover = [...HB_FAR_WING, ...HB_TAIL, ...HB_BODY, ...HB_NEAR_WING, ...HB_HEAD, ...HB_CROWN];
   const allPerched = [...HB_PERCHED_FAR_WING, ...HB_TAIL, ...HB_BODY, ...HB_PERCHED_NEAR_WING, ...HB_HEAD, ...HB_CROWN];
@@ -213,8 +185,8 @@ export function Hummingbird({
   const headAndBeak = (
     <g id={`${uid}-hummingbird-head`} className={isPerched ? "hb-perch-head" : isAnimated ? "hb-head-hover" : undefined}>
       <g className={isFlying ? "hb-head-peek" : undefined}>
-        <Group facets={HB_HEAD} window={[0.08, 0.4]} progress={progress} strokeWidth={strokeWidth} iridescent={isAnimated} />
-        <Group facets={HB_CROWN} window={[0.3, 0.55]} progress={progress} strokeWidth={strokeWidth * 0.7} iridescent={isAnimated} />
+        <Group facets={HB_HEAD} window={[0.08, 0.4]} progress={progress} strokeWidth={strokeWidth} />
+        <Group facets={HB_CROWN} window={[0.3, 0.55]} progress={progress} strokeWidth={strokeWidth * 0.7} />
         <g id={`${uid}-hummingbird-beak`}>
           <Group facets={HB_BEAK} window={[0, 0.28]} progress={progress} strokeWidth={strokeWidth} />
           {/* arista de luz del pico */}
@@ -255,10 +227,10 @@ export function Hummingbird({
       <g id={`${uid}-hummingbird-wings-far`}>
         <g className={farWingClass}>
           <g>
-            <Group facets={HB_FAR_WING} indices={farBase} window={[0.6, 0.96]} progress={progress} strokeWidth={strokeWidth} iridescent={isAnimated} />
+            <Group facets={HB_FAR_WING} indices={farBase} window={[0.6, 0.96]} progress={progress} strokeWidth={strokeWidth} />
           </g>
           <g className={isAnimated ? "hb-wing-tip-far" : undefined}>
-            <Group facets={HB_FAR_WING} indices={HB_FAR_TIP} window={[0.6, 0.96]} progress={progress} strokeWidth={strokeWidth} iridescent={isAnimated} />
+            <Group facets={HB_FAR_WING} indices={HB_FAR_TIP} window={[0.6, 0.96]} progress={progress} strokeWidth={strokeWidth} />
           </g>
           <Filigree lines={HB_FILIGREE_FAR} progress={progress} strokeWidth={strokeWidth} />
         </g>
@@ -270,7 +242,7 @@ export function Hummingbird({
         </g>
       </g>
       <g id={`${uid}-hummingbird-body`} className={isFlying ? "hb-breathe-body" : undefined}>
-        <Group facets={HB_BODY} window={[0.25, 0.6]} progress={progress} strokeWidth={strokeWidth} iridescent={isAnimated} />
+        <Group facets={HB_BODY} window={[0.25, 0.6]} progress={progress} strokeWidth={strokeWidth} />
       </g>
       <Filigree lines={HB_FILIGREE_BODY} progress={progress} strokeWidth={strokeWidth} opacity={0.45} />
       {/* fantasma del ala cercana */}
@@ -280,10 +252,10 @@ export function Hummingbird({
       <g id={`${uid}-hummingbird-wings-near`}>
         <g className={nearWingClass}>
           <g>
-            <Group facets={HB_NEAR_WING} indices={nearBase} window={[0.5, 0.92]} progress={progress} strokeWidth={strokeWidth} iridescent={isAnimated} />
+            <Group facets={HB_NEAR_WING} indices={nearBase} window={[0.5, 0.92]} progress={progress} strokeWidth={strokeWidth} />
           </g>
           <g className={isAnimated ? "hb-wing-tip-near" : undefined}>
-            <Group facets={HB_NEAR_WING} indices={HB_NEAR_TIP} window={[0.5, 0.92]} progress={progress} strokeWidth={strokeWidth} iridescent={isAnimated} />
+            <Group facets={HB_NEAR_WING} indices={HB_NEAR_TIP} window={[0.5, 0.92]} progress={progress} strokeWidth={strokeWidth} />
           </g>
           <Filigree lines={HB_FILIGREE_NEAR} progress={progress} strokeWidth={strokeWidth} />
         </g>
@@ -322,12 +294,12 @@ export function Hummingbird({
           </g>
         </g>
         <g id={`${uid}-hummingbird-body`}>
-          <Group facets={HB_BODY} window={[0.22, 0.58]} progress={progress} strokeWidth={strokeWidth} iridescent />
+          <Group facets={HB_BODY} window={[0.22, 0.58]} progress={progress} strokeWidth={strokeWidth} />
         </g>
         <Filigree lines={HB_FILIGREE_BODY} progress={progress} strokeWidth={strokeWidth} opacity={0.45} />
         <g id={`${uid}-hummingbird-wings-near`}>
           <g className={nearWingClass}>
-            <Group facets={HB_PERCHED_NEAR_WING} window={[0.48, 0.9]} progress={progress} strokeWidth={strokeWidth} iridescent />
+            <Group facets={HB_PERCHED_NEAR_WING} window={[0.48, 0.9]} progress={progress} strokeWidth={strokeWidth} />
           </g>
         </g>
         {headAndBeak}
@@ -337,7 +309,6 @@ export function Hummingbird({
 
   return (
     <svg
-      ref={svgRef}
       viewBox={HB_VIEWBOX}
       className={cn("hb-crisp block overflow-visible", className)}
       role={title ? "img" : undefined}
@@ -394,16 +365,6 @@ export function Hummingbird({
           </Fade>
         )}
 
-        {showFlow && isFlying && (
-          <Fade progress={progress} range={[0.6, 1]}>
-            <g stroke="#E6C770" strokeWidth={strokeWidth * 0.7} strokeLinecap="round" fill="none" opacity={0.7}>
-              {HB_AIR_TRAILS.map((d, i) => (
-                <path key={i} d={d} className="hb-airflow" style={{ animationDelay: `${i * -0.38}s` }} />
-              ))}
-            </g>
-          </Fade>
-        )}
-
         <g className={isFlying ? "hb-bob" : undefined}>
           <g className={isFlying ? (activePose === "gliding" ? "hb-pitch-fast" : "hb-pitch") : undefined}>
             {isPerched ? perchedBody : flyingWings}
@@ -416,7 +377,9 @@ export function Hummingbird({
                 {accent && (
                   <ellipse cx="150" cy="152" rx="96" ry="84" fill={`url(#${uid}-accent)`} opacity={0.32} className={isAnimated ? "hb-gorget" : undefined} />
                 )}
-                {isAnimated && (
+                {/* El barrido de luz solo se reserva al vuelo suspendido: en las
+                    aves posadas repetía un destello sin función en cada tarjeta. */}
+                {isAnimated && isFlying && (
                   <rect x="-40" y="-30" width="90" height="290" fill={`url(#${uid}-sheen)`} className="hb-sheen-sweep" />
                 )}
               </g>

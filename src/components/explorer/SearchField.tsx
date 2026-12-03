@@ -120,7 +120,7 @@ export function SearchField({ query, onQueryChange, onOpenPerfume, onSelectBrand
     <div ref={rootRef} className="relative min-w-0 flex-[1_1_100%] sm:flex-[1_1_0%]">
       <label
         className={cn(
-          "group flex h-12 w-full items-center gap-3 border bg-ivory/80 px-4 transition-all duration-500",
+          "group flex h-12 w-full items-center gap-3 border bg-ivory/80 px-4 transition-[color,background-color,border-color,opacity,transform] duration-200",
           open ? "border-champagne shadow-[0_10px_26px_-16px_rgba(133,101,31,0.6)]" : "border-oldgold/45 hover:border-champagne/80"
         )}
       >
@@ -151,7 +151,7 @@ export function SearchField({ query, onQueryChange, onOpenPerfume, onSelectBrand
             <kbd className="border border-oldgold/40 px-1.5 py-0.5 font-sans text-[0.55rem] tracking-[0.1em] text-gilt">ENTER</kbd>
           </span>
         )}
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-champagne/70 to-transparent opacity-0 transition-opacity duration-500 group-focus-within:opacity-100" />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-champagne/70 to-transparent opacity-0 transition-opacity duration-200 group-focus-within:opacity-100" />
       </label>
 
       <AnimatePresence>
@@ -161,7 +161,7 @@ export function SearchField({ query, onQueryChange, onOpenPerfume, onSelectBrand
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.4, ease: SILK }}
-            className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(62svh,460px)] overflow-y-auto border border-oldgold/55 bg-ivory/97 shadow-[0_30px_70px_-30px_rgba(44,37,25,0.7)] backdrop-blur-md"
+            className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-[min(62svh,460px)] overflow-y-auto border border-oldgold/55 bg-ivory shadow-[0_30px_70px_-30px_rgba(44,37,25,0.7)]"
           >
             {!q && (
               <div className="flex items-center gap-2.5 border-b border-oldgold/25 px-5 py-3.5">

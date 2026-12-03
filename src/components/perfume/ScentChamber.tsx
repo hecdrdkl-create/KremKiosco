@@ -35,7 +35,7 @@ import { NoteEmojiMedallion, getNoteVisual } from "./NoteBadge";
 
 function SectionHead({ numeral, kicker, title }: { numeral: string; kicker: string; title: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const progress = useDrawIn(ref, { duration: 2 });
+  const progress = useDrawIn(ref, { duration: 1.2 });
   return (
     <div ref={ref} className="mb-7">
       <Divider progress={progress} className="mx-0 max-w-[340px]" />
@@ -60,11 +60,11 @@ function Pyramid({ perfume }: { perfume: Perfume }) {
   const [auto, setAuto] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
   const svgUid = useId().replace(/:/g, "");
-  const progress = useDrawIn(ref, { duration: 2.4 });
+  const progress = useDrawIn(ref, { duration: 1.4 });
 
   useEffect(() => {
     if (!auto) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % 3), 5200);
+    const t = setInterval(() => setActive((a) => (a + 1) % 3), 8000);
     return () => clearInterval(t);
   }, [auto]);
 
@@ -91,7 +91,7 @@ function Pyramid({ perfume }: { perfume: Perfume }) {
               fill={`url(#${svgUid}-pyr-gold)`}
               initial={false}
               animate={{ opacity: active === i ? 0.95 : 0.0 }}
-              transition={{ duration: 0.9, ease: SILK }}
+              transition={{ duration: 0.5, ease: SILK }}
               className="cursor-pointer"
               onClick={() => select(i)}
             />
@@ -122,14 +122,14 @@ function Pyramid({ perfume }: { perfume: Perfume }) {
               onClick={() => select(i)}
               aria-pressed={on}
               className={cn(
-                "relative block w-full border-l-2 py-4 pl-5 pr-2 text-left transition-all duration-700 sm:pl-7",
+                "relative block w-full border-l-2 py-4 pl-5 pr-2 text-left transition-[color,background-color,border-color,opacity,transform] duration-300 sm:pl-7",
                 on ? "border-champagne bg-gradient-to-r from-champagne/10 to-transparent opacity-100" : "border-oldgold/30 opacity-55 hover:opacity-90"
               )}
             >
               {on && (
                 <motion.div
                   layoutId="pyramid-guide"
-                  transition={{ duration: 1.05, ease: SILK }}
+                  transition={{ duration: 0.5, ease: SILK }}
                   className="pointer-events-none absolute -left-11 top-3 hidden w-10 sm:block"
                   aria-hidden
                 >
@@ -181,11 +181,11 @@ function AccordBar({ name, level, delay }: { name: string; level: number; delay:
       </div>
       <div className="relative h-[3px] bg-oldgold/20">
         <motion.div
-          className="absolute inset-y-0 left-0 bg-gradient-to-r from-oldgold via-champagne to-goldline"
-          initial={{ width: 0 }}
-          whileInView={{ width: `${level * 10}%` }}
+          className="absolute inset-0 origin-left bg-gradient-to-r from-oldgold via-champagne to-goldline"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: level / 10 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.9, ease: SILK, delay }}
+          transition={{ duration: 0.7, ease: SILK, delay: Math.min(delay, 0.4) }}
         />
       </div>
     </div>
@@ -266,7 +266,7 @@ function PriceMatrixView({ perfume }: { perfume: Perfume }) {
             onClick={() => setMode(m.id)}
             aria-pressed={mode === m.id}
             className={cn(
-              "eyebrow min-h-11 border px-5 text-[0.55rem] transition-all duration-500",
+              "eyebrow min-h-11 border px-5 text-[0.55rem] transition-[color,background-color,border-color,opacity,transform] duration-200",
               mode === m.id ? "border-gilt bg-gilt text-ivory" : "border-goldline/40 text-ink hover:border-gilt"
             )}
           >
@@ -297,7 +297,7 @@ function ChamberBody({ perfume, onSelect }: { perfume: Perfume; onSelect: (p: Pe
   const category = categoryOf(perfume);
   const family = familyOf(perfume);
   const gender = genderOf(perfume);
-  const progress = useTimedProgress(3.4, 0.45);
+  const progress = useTimedProgress(2.2, 0.3);
   const [landed, setLanded] = useState(false);
   const related = useMemo(() => similarTo(perfume, 4), [perfume]);
   const lon = longevityLabel(perfume.longevity);
@@ -335,7 +335,7 @@ function ChamberBody({ perfume, onSelect }: { perfume: Perfume; onSelect: (p: Pe
             visible durante ~2 s → asciende al hombro del arco y se posa.
           */}
           <div className="pointer-events-none absolute left-[80%] top-[12.2%] z-20 w-[27%] -translate-x-[55%] -translate-y-[82.3%]">
-            <div className="hb-arrive drop-shadow-[0_8px_16px_rgba(4,99,7,0.24)]">
+            <div className="hb-arrive">
               {/* micro-flotación del hover: el sello inconfundible del colibrí */}
               <div className={landed ? "" : "hb-hover-bob"}>
                 <Hummingbird
@@ -344,7 +344,6 @@ function ChamberBody({ perfume, onSelect }: { perfume: Perfume; onSelect: (p: Pe
                   beat="vivid"
                   sparkle={!landed}
                   glow={!landed}
-                  flow={!landed}
                   direction="left"
                   strokeWidth={1.1}
                   className="w-full"
@@ -374,7 +373,7 @@ function ChamberBody({ perfume, onSelect }: { perfume: Perfume; onSelect: (p: Pe
 
       {/* Columna narrativa */}
       <main className="mt-12 min-w-0 wide:mt-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, ease: SILK, delay: 0.5 }}>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: SILK, delay: 0.15 }}>
           <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-gilt">
             <span>{brand.name}</span>
             <DiamondIcon size={6} className="text-champagne" />
@@ -533,10 +532,10 @@ export function ScentChamber({
       aria-modal="true"
       aria-label={`Cámara olfativa: ${perfume.name}`}
       className="paper-grain fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-ivory-wash"
-      initial={{ opacity: 0, clipPath: "circle(6% at 50% 45%)" }}
-      animate={{ opacity: 1, clipPath: "circle(150% at 50% 45%)" }}
-      exit={{ opacity: 0, transition: { duration: 0.8, ease: SILK } }}
-      transition={{ duration: 1.3, ease: SILK }}
+      initial={{ opacity: 0, scale: 0.985 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.3, ease: SILK } }}
+      transition={{ duration: 0.45, ease: SILK }}
     >
       {/* Sol, baño de color y paisaje olfativo de fondo */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[120svh] overflow-hidden" aria-hidden>
@@ -568,7 +567,7 @@ export function ScentChamber({
         />
       </div>
 
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-4 bg-ivory/85 px-5 py-3 backdrop-blur-md sm:px-8 wide:px-12">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-4 bg-ivory/95 px-5 py-3 sm:px-8 wide:px-12">
         <div className="flex items-center gap-3">
           <Hummingbird className="w-10" flutter={false} strokeWidth={2.4} />
           <div className="leading-tight">

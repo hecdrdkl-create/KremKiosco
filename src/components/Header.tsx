@@ -23,8 +23,8 @@ export function Header({
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-700 ease-out",
-        solid ? "bg-ivory/85 py-2 shadow-[0_10px_30px_-22px_rgba(44,37,25,0.5)] backdrop-blur-md" : "py-4"
+        "fixed inset-x-0 top-0 z-40 transition-[color,background-color,border-color,opacity,transform] duration-300 ease-out",
+        solid ? "bg-ivory/95 py-2 shadow-[0_10px_30px_-22px_rgba(44,37,25,0.5)]" : "py-4"
       )}
     >
       <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-4 px-5 sm:px-8">
@@ -55,7 +55,7 @@ export function Header({
               className="eyebrow group relative min-h-11 text-[0.6rem] text-bronze transition-colors hover:text-ink"
             >
               {label}
-              <span className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-champagne transition-transform duration-700 group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-champagne transition-transform duration-300 group-hover:scale-x-100" />
             </button>
           ))}
           <button
@@ -63,7 +63,7 @@ export function Header({
             className="eyebrow group relative min-h-11 whitespace-nowrap text-[0.6rem] text-gilt transition-colors hover:text-ink"
           >
             El Atelier
-            <span className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-champagne transition-transform duration-700 group-hover:scale-x-100" />
+            <span className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-champagne transition-transform duration-300 group-hover:scale-x-100" />
           </button>
         </nav>
 
@@ -71,7 +71,7 @@ export function Header({
           onClick={onScreensaver}
           title="Modo Espera: previsualizar la pantalla de espera"
           aria-label="Modo Espera: previsualizar la pantalla de espera"
-          className="group flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap border border-oldgold/50 bg-ivory/50 px-3 text-bronze transition-all duration-500 hover:border-champagne hover:bg-ink hover:text-goldline sm:px-3.5"
+          className="group flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap border border-oldgold/50 bg-ivory/50 px-3 text-bronze transition-[color,background-color,border-color,opacity,transform] duration-200 hover:border-champagne hover:bg-ink hover:text-goldline sm:px-3.5"
         >
           <Hummingbird className="w-6" pose="perched" strokeWidth={4} />
           <span className="eyebrow hidden text-[0.56rem] tracking-[0.34em] sm:block">Modo Espera</span>
@@ -79,7 +79,7 @@ export function Header({
       </div>
       <span
         className={cn(
-          "absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-champagne/70 to-transparent transition-opacity duration-700",
+          "absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-champagne/70 to-transparent transition-opacity duration-300",
           solid ? "opacity-100" : "opacity-0"
         )}
       />

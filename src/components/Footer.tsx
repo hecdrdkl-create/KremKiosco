@@ -17,7 +17,7 @@ export function Footer({ onScreensaver }: { onScreensaver: () => void }) {
         </p>
         <button
           onClick={onScreensaver}
-          className="eyebrow mt-8 min-h-12 border border-oldgold/60 px-7 text-[0.6rem] text-ink transition-colors duration-500 hover:bg-ink hover:text-goldline"
+          className="eyebrow mt-8 min-h-12 border border-oldgold/60 px-7 text-[0.6rem] text-ink transition-colors duration-200 hover:bg-ink hover:text-goldline"
         >
           Activar Modo Espera
         </button>

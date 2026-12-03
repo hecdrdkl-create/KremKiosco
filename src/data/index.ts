@@ -11,7 +11,6 @@ export { BRANDS };
 export const PERFUMES: Perfume[] = PERFUME_LIST;
 
 export const BRAND_MAP: Record<string, Brand> = Object.fromEntries(BRANDS.map((b) => [b.id, b]));
-export const PERFUME_MAP: Record<string, Perfume> = Object.fromEntries(PERFUMES.map((p) => [p.id, p]));
 export const NEW_PERFUMES: Perfume[] = PERFUMES.filter((p) => p.isNew);
 
 export const brandOf = (p: Perfume): Brand => BRAND_MAP[p.brandId] ?? { id: p.brandId, name: p.brandId, category: "disenador", origin: "", blurb: "" };

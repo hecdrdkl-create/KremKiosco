@@ -1,8 +1,7 @@
-import { useId, useRef } from "react";
-import { gsap } from "gsap";
+import { useEffect, useId, useRef } from "react";
 import type { MotionValue } from "motion/react";
 import type { FamilyId } from "../../data";
-import { useAtelierGsap, useAtelierPalette } from "../../lib/atelier-gsap";
+import { prefersReducedMotion, usePaletteVars } from "../../lib/palette";
 import { ONE } from "../../lib/draw";
 import { cn } from "../../utils/cn";
 import { DPath, Fade } from "./DPath";
@@ -124,7 +123,7 @@ export function NicheScenery({
   const goldSoft = isLight ? "#C5A059" : "#D4AF37";
   const dim = family === "oud" || family === "cuero";
 
-  useAtelierPalette(
+  usePaletteVars(
     rootRef,
     { "--pine-fill": t.deep, "--pillar-fill": t.ground },
     [family]
@@ -613,7 +612,7 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
   const svgRef = useRef<SVGSVGElement>(null);
   const t = SCENERY_TONES[family];
 
-  useAtelierPalette(
+  usePaletteVars(
     svgRef,
     {
       "--pine-fill": t.deep,
@@ -626,33 +625,49 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
     [family]
   );
 
-  useAtelierGsap(
-    svgRef,
-    () => {
-      const q = gsap.utils.selector(svgRef);
-      const layers = [
-        { targets: q(".hb-layer-back"), distance: 2, duration: 1.5 },
-        { targets: q(".hb-layer-mid"), distance: 5, duration: 1.35 },
-        { targets: q(".hb-layer-front"), distance: 9, duration: 1.15 },
-        { targets: q(".hb-pine-layer"), distance: 7, duration: 1.2 },
-        { targets: q(".hb-vertical-pillar"), distance: -10, duration: 1.5 },
-        { targets: q(".hb-arches"), distance: -4, duration: 1.7 },
-      ].filter((layer) => layer.targets.length > 0);
-      if (!layers.length) return;
-      const setters = layers.map((layer) => ({
-        targets: layer.targets,
-        distance: layer.distance,
-        set: gsap.quickTo(layer.targets, "y", { duration: layer.duration, ease: "power3.out" }),
-      }));
-      const onMove = (e: PointerEvent) => {
-        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-        setters.forEach((setter) => setter.set(ny * setter.distance));
-      };
-      window.addEventListener("pointermove", onMove, { passive: true });
-      return () => window.removeEventListener("pointermove", onMove);
-    },
-    [family]
-  );
+  // Parallax sutil por capas siguiendo el puntero (profundidad espacial del
+  // fresco). Vanilla + rAF con inercia: se detiene solo cuando el movimiento
+  // se asienta y no hace nada con prefers-reduced-motion.
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || prefersReducedMotion()) return;
+    const layers = [
+      { els: Array.from(svg.querySelectorAll<SVGGraphicsElement>(".hb-layer-back")), distance: 2 },
+      { els: Array.from(svg.querySelectorAll<SVGGraphicsElement>(".hb-layer-mid")), distance: 5 },
+      { els: Array.from(svg.querySelectorAll<SVGGraphicsElement>(".hb-layer-front")), distance: 9 },
+      { els: Array.from(svg.querySelectorAll<SVGGraphicsElement>(".hb-pine-layer")), distance: 7 },
+      { els: Array.from(svg.querySelectorAll<SVGGraphicsElement>(".hb-vertical-pillar")), distance: -10 },
+      { els: Array.from(svg.querySelectorAll<SVGGraphicsElement>(".hb-arches")), distance: -4 },
+    ].filter((layer) => layer.els.length > 0);
+    if (!layers.length) return;
+
+    let target = 0;
+    let current = 0;
+    let raf = 0;
+    let running = false;
+    const tick = () => {
+      current += (target - current) * 0.09;
+      for (const layer of layers) {
+        const y = (current * layer.distance).toFixed(2);
+        for (const el of layer.els) el.style.transform = `translateY(${y}px)`;
+      }
+      raf = Math.abs(target - current) > 0.002 ? requestAnimationFrame(tick) : 0;
+      if (!raf) running = false;
+    };
+    const onMove = (e: PointerEvent) => {
+      target = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!running) {
+        running = true;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      if (raf) cancelAnimationFrame(raf);
+      for (const layer of layers) for (const el of layer.els) el.style.transform = "";
+    };
+  }, [family]);
 
   return (
     <svg ref={svgRef} viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" className={cn("hb-scenery pointer-events-none block h-full w-full", className)} fill="none" aria-hidden>

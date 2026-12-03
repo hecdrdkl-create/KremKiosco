@@ -28,7 +28,7 @@ function CardBird({
     case "arch-right":
       return (
         <div
-          className="pointer-events-none absolute left-[80%] top-[12.2%] z-20 w-[28%] drop-shadow-[0_4px_10px_rgba(44,37,25,0.14)]"
+          className="pointer-events-none absolute left-[80%] top-[12.2%] z-20 w-[28%]"
           style={{ transform: "translate(-55%, -82.3%) rotate(14deg)" }}
         >
           <Hummingbird progress={progress} pose="perched" direction="left" strokeWidth={1.35} className="w-full" />
@@ -37,7 +37,7 @@ function CardBird({
     case "arch-left":
       return (
         <div
-          className="pointer-events-none absolute left-[20%] top-[12.2%] z-20 w-[28%] drop-shadow-[0_4px_10px_rgba(44,37,25,0.14)]"
+          className="pointer-events-none absolute left-[20%] top-[12.2%] z-20 w-[28%]"
           style={{ transform: "translate(-45%, -82.3%) rotate(-14deg)" }}
         >
           <Hummingbird progress={progress} pose="perched" direction="right" strokeWidth={1.35} className="w-full" />
@@ -46,7 +46,7 @@ function CardBird({
     case "pedestal":
       return (
         <div
-          className="pointer-events-none absolute left-[92%] top-[98.5%] z-20 w-[27%] drop-shadow-[0_4px_10px_rgba(44,37,25,0.12)]"
+          className="pointer-events-none absolute left-[92%] top-[98.5%] z-20 w-[27%]"
           style={{ transform: "translate(-55%, -82.3%)" }}
         >
           <Hummingbird progress={progress} pose="perched" direction="left" strokeWidth={1.35} className="w-full" />
@@ -55,7 +55,7 @@ function CardBird({
     case "sipping":
       return (
         <div
-          className="pointer-events-none absolute left-[82%] top-[28%] z-20 w-[27%] drop-shadow-[0_6px_12px_rgba(4,99,7,0.18)]"
+          className="pointer-events-none absolute left-[82%] top-[28%] z-20 w-[27%]"
           style={{ transform: "translate(-50%, -50%) rotate(-10deg)" }}
         >
           <Hummingbird progress={progress} pose="hover" beat="vivid" direction="left" sparkle glow strokeWidth={1.25} className="w-full" />
@@ -67,7 +67,7 @@ function CardBird({
 function PerfumeCardBase({ perfume, index, onOpen }: { perfume: Perfume; index: number; onOpen: (p: Perfume) => void }) {
   const ref = useRef<HTMLElement>(null);
   const col = index % 4;
-  const progress = useDrawIn(ref, { duration: 2.4, delay: col * 0.14 });
+  const progress = useDrawIn(ref, { duration: 1.2, delay: col * 0.08 });
   const brand = brandOf(perfume);
   const category = categoryOf(perfume);
   const family = familyOf(perfume);
@@ -93,12 +93,18 @@ function PerfumeCardBase({ perfume, index, onOpen }: { perfume: Perfume; index: 
       initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 1.2, ease: SILK, delay: col * 0.08 }}
-      className="group relative flex cursor-pointer flex-col transition-transform duration-700 ease-out hover:-translate-y-1.5"
+      transition={{ duration: 0.5, ease: SILK, delay: col * 0.07 }}
+      className="group relative flex cursor-pointer flex-col transition-transform duration-200 ease-out hover:-translate-y-1.5"
     >
+      {/* Sombra de hover pre-renderizada: solo se funde la opacidad (el
+          box-shadow animado repinta en cada fotograma). */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 shadow-[0_26px_60px_-28px_rgba(133,101,31,0.6)] transition-opacity duration-200 group-hover:opacity-100"
+      />
       <DecoFrame
         progress={progress}
-        className="flex h-full flex-col bg-gradient-to-b from-ivory via-ivory to-alabaster/80 p-6 shadow-[0_1px_0_rgba(212,175,55,0.2)] transition-shadow duration-700 group-hover:shadow-[0_26px_60px_-28px_rgba(133,101,31,0.6)] xl:p-8"
+        className="relative flex h-full flex-col bg-gradient-to-b from-ivory via-ivory to-alabaster/80 p-6 shadow-[0_1px_0_rgba(212,175,55,0.2)] xl:p-8"
       >
         {/* Encabezado */}
         <div className="flex items-start justify-between gap-3">
@@ -186,7 +192,7 @@ function PerfumeCardBase({ perfume, index, onOpen }: { perfume: Perfume; index: 
 
         <div className="mt-auto flex items-center justify-between pt-6">
           <span className="eyebrow text-[0.6rem] text-ink">Entrar en la cámara olfativa</span>
-          <span className="flex h-9 w-9 items-center justify-center border border-oldgold/60 text-gilt transition-all duration-500 group-hover:bg-ink group-hover:text-goldline">
+          <span className="flex h-9 w-9 items-center justify-center border border-oldgold/60 text-gilt transition-[color,background-color,border-color,opacity,transform] duration-200 group-hover:bg-ink group-hover:text-goldline">
             <ArrowIcon size={18} />
           </span>
         </div>

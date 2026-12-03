@@ -19,17 +19,65 @@ interface Base {
   transform?: string;
 }
 
-function useDrawValues(progress: MotionValue<number>, range: Range, fillRange?: Range) {
+/** Valores para trazos sin relleno: 2 motion values en vez de 3. */
+function useStrokeValues(progress: MotionValue<number>, range: Range) {
   const [a, b] = range;
   const length = useTransform(progress, [a, b], [0, 1], { clamp: true });
   const visible = useTransform(progress, (v) => (v > a ? 1 : 0));
-  const fr: Range = fillRange ?? [b, Math.min(1, b + 0.12)];
-  const fillOpacity = useTransform(progress, [fr[0], Math.max(fr[1], fr[0] + 0.001)], [0, 1], { clamp: true });
-  return { length, visible, fillOpacity };
+  return { length, visible };
 }
 
-/** Trazo SVG que se dibuja progresivamente con pathLength. */
-export function DPath({
+/** Valores completos: trazo + visibilidad + opacidad de relleno. */
+function useFillValues(progress: MotionValue<number>, range: Range, fillRange?: Range) {
+  const stroke = useStrokeValues(progress, range);
+  const b = range[1];
+  const fr: Range = fillRange ?? [b, Math.min(1, b + 0.12)];
+  const fillOpacity = useTransform(progress, [fr[0], Math.max(fr[1], fr[0] + 0.001)], [0, 1], { clamp: true });
+  return { ...stroke, fillOpacity };
+}
+
+/**
+ * Trazo SVG que se dibuja progresivamente con pathLength.
+ * Se divide en dos variantes internas para que los cientos de paths de
+ * ornamento sin relleno (rayos, filigranas, contornos) no suscriban una
+ * motion value de relleno que nunca usan.
+ */
+export function DPath({ fill = "none", ...rest }: Base & { d: string }) {
+  if (fill === "none" && !rest.fillRange) return <DPathStroke {...(rest as Base & { d: string })} fill="none" />;
+  return <DPathFilled {...(rest as Base & { d: string })} fill={fill} />;
+}
+
+function DPathStroke({
+  id,
+  d,
+  progress,
+  range = [0, 1],
+  stroke = "currentColor",
+  strokeWidth = 1,
+  strokeOpacity = 1,
+  linecap = "round",
+  className,
+  transform,
+}: Base & { d: string }) {
+  const { length, visible } = useStrokeValues(progress, range);
+  return (
+    <motion.path
+      id={id}
+      d={d}
+      className={className}
+      transform={transform}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+      strokeOpacity={strokeOpacity}
+      strokeLinecap={linecap}
+      strokeLinejoin="round"
+      fill="none"
+      style={{ pathLength: length, opacity: visible }}
+    />
+  );
+}
+
+function DPathFilled({
   id,
   d,
   progress,
@@ -43,7 +91,7 @@ export function DPath({
   className,
   transform,
 }: Base & { d: string }) {
-  const { length, visible, fillOpacity } = useDrawValues(progress, range, fillRange);
+  const { length, visible, fillOpacity } = useFillValues(progress, range, fillRange);
   return (
     <motion.path
       id={id}
@@ -56,7 +104,7 @@ export function DPath({
       strokeLinecap={linecap}
       strokeLinejoin="round"
       fill={fill}
-      style={{ pathLength: length, opacity: visible, fillOpacity: fill === "none" ? 0 : fillOpacity }}
+      style={{ pathLength: length, opacity: visible, fillOpacity }}
     />
   );
 }
@@ -74,7 +122,7 @@ export function DRect({
   height = "100%",
   className,
 }: Base & { x?: number | string; y?: number | string; width?: number | string; height?: number | string }) {
-  const { length, visible } = useDrawValues(progress, range);
+  const { length, visible } = useStrokeValues(progress, range);
   return (
     <motion.rect
       x={x}

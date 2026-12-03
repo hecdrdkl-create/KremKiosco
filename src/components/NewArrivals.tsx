@@ -24,7 +24,7 @@ function Spotlight({
   total: number;
   onOpen: (p: Perfume) => void;
 }) {
-  const progress = useTimedProgress(3.4, 0.15);
+  const progress = useTimedProgress(2.2, 0.15);
   const brand = brandOf(perfume);
   const category = categoryOf(perfume);
   const family = familyOf(perfume);
@@ -34,7 +34,7 @@ function Spotlight({
       <div className="group relative mx-auto mt-10 w-full max-w-[400px] wide:w-[min(100%,max(300px,calc((100svh-19rem)*0.75)))] wide:max-w-none">
         {index % 3 === 0 ? (
           <div
-            className="pointer-events-none absolute left-[80%] top-[12.2%] z-20 w-[25%] drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)]"
+            className="pointer-events-none absolute left-[80%] top-[12.2%] z-20 w-[25%]"
             style={{ transform: "translate(-55%, -82.3%) rotate(14deg)" }}
           >
             <Hummingbird progress={progress} pose="perched" direction="left" strokeWidth={1.15} className="w-full" />
@@ -45,7 +45,7 @@ function Spotlight({
           </div>
         ) : (
           <div
-            className="pointer-events-none absolute left-[20%] top-[12.2%] z-20 w-[25%] drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)]"
+            className="pointer-events-none absolute left-[20%] top-[12.2%] z-20 w-[25%]"
             style={{ transform: "translate(-45%, -82.3%) rotate(-14deg)" }}
           >
             <Hummingbird progress={progress} pose="perched" direction="right" strokeWidth={1.15} className="w-full" />
@@ -126,7 +126,7 @@ function Spotlight({
 
         <button
           onClick={() => onOpen(perfume)}
-          className="group mt-8 inline-flex min-h-14 items-center gap-4 border border-goldline bg-goldline/10 px-7 text-goldline transition-all duration-500 hover:bg-goldline hover:text-ink"
+          className="group mt-8 inline-flex min-h-14 items-center gap-4 border border-goldline bg-goldline/10 px-7 text-goldline transition-colors duration-200 hover:bg-goldline hover:text-ink"
         >
           <span className="eyebrow text-[0.64rem]">Entrar en la cámara olfativa</span>
           <ArrowIcon size={20} />
@@ -185,7 +185,7 @@ export function NewArrivals({ onOpen }: { onOpen: (p: Perfume) => void }) {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.9, ease: SILK }}
+                transition={{ duration: 0.5, ease: SILK }}
               >
                 <Spotlight perfume={current} index={i} total={list.length} onOpen={onOpen} />
               </motion.div>
@@ -203,7 +203,7 @@ export function NewArrivals({ onOpen }: { onOpen: (p: Perfume) => void }) {
                 >
                   <div
                     className={cn(
-                      "relative aspect-[3/4] overflow-hidden rounded-t-full border transition-all duration-700",
+                      "relative aspect-[3/4] overflow-hidden rounded-t-full border transition-all duration-300",
                       k === i ? "-translate-y-1 border-champagne bg-champagne/10" : "border-goldline/25 opacity-55 hover:opacity-100"
                     )}
                   >
@@ -215,9 +215,9 @@ export function NewArrivals({ onOpen }: { onOpen: (p: Perfume) => void }) {
                   {k === i && (
                     <motion.span
                       key={`bar-${i}`}
-                      className="absolute -bottom-2 left-0 h-[2px] bg-champagne"
-                      initial={{ width: 0 }}
-                      animate={{ width: "100%" }}
+                      className="absolute inset-x-0 -bottom-2 h-[2px] origin-left bg-champagne"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
                       transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
                     />
                   )}

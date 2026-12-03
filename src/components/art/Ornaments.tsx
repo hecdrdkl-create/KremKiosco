@@ -1,8 +1,6 @@
-import { useId, useMemo, useRef, type ReactNode } from "react";
-import { gsap } from "gsap";
+import { useId, useMemo, type ReactNode } from "react";
 import type { MotionValue } from "motion/react";
 import type { FamilyId } from "../../data";
-import { useAtelierGsap } from "../../lib/atelier-gsap";
 import { ONE } from "../../lib/draw";
 import { cn } from "../../utils/cn";
 import { DPath, DRect, Fade } from "./DPath";
@@ -179,7 +177,12 @@ const SUNBURST_ACCENT = Array.from({ length: 12 }, (_, i) => {
   return `M${pt(a1)} A${r} ${r} 0 0 1 ${pt(a2)}`;
 });
 
-/** Gran sol Art Deco para fondos (portada, salón de novedades, salvapantallas). */
+/**
+ * Gran sol Art Deco para fondos (portada, salón de novedades, salvapantallas).
+ * La rotación ambiental se hace con CSS sobre el elemento <svg> completo
+ * (capa composited por el navegador) en lugar de rotar grupos internos SVG
+ * fotograma a fotograma en el hilo principal.
+ */
 export function Sunburst({
   progress = ONE,
   tone = "light",
@@ -193,45 +196,22 @@ export function Sunburst({
 }) {
   const c = toneColors[tone];
   const uid = useId().replace(/:/g, "");
-  const svgRef = useRef<SVGSVGElement>(null);
-
-  useAtelierGsap(
-    svgRef,
-    () => {
-      const q = gsap.utils.selector(svgRef);
-      gsap.to(q(`#${uid}-sunburst-rays`), { rotation: 360, svgOrigin: "0 0", duration: 320, ease: "none", repeat: -1 });
-      gsap.to(q(`#${uid}-sunburst-accent`), { rotation: -360, svgOrigin: "0 0", duration: 240, ease: "none", repeat: -1 });
-      q(".hb-sunburst-accent-ray").forEach((path, i) => {
-        const len = path instanceof SVGPathElement ? path.getTotalLength() : 0;
-        gsap.fromTo(
-          path,
-          { strokeDasharray: len, strokeDashoffset: len },
-          { strokeDashoffset: 0, duration: 1.4, delay: 0.15 + i * 0.09, ease: "power1.inOut", repeat: -1, repeatDelay: 1.6 }
-        );
-      });
-    },
-    [uid, rays]
-  );
 
   return (
-    <svg ref={svgRef} viewBox="-300 -300 600 600" className={cn("block", className)} fill="none" aria-hidden>
-      <g id={`${uid}-sunburst-rays`}>
+    <svg viewBox="-300 -300 600 600" className={cn("hb-sun-spin block", className)} fill="none" aria-hidden>
+      <g>
         <Rays cx={0} cy={0} r1={96} r2={290} count={rays} full progress={progress} stroke={c.line} strokeWidth={0.65} strokeOpacity={0.9} range={[0.05, 0.9]} longEvery={2} shortFactor={0.72} />
       </g>
-      <g id={`${uid}-sunburst-rings`}>
+      <g>
         <DPath id={`${uid}-sunburst-ring-outer`} d="M0 -90 A90 90 0 1 1 0 90 A90 90 0 1 1 0 -90 Z" progress={progress} range={[0, 0.6]} stroke={c.bright} strokeWidth={0.9} />
         <DPath id={`${uid}-sunburst-ring-inner`} d="M0 -80 A80 80 0 1 1 0 80 A80 80 0 1 1 0 -80 Z" progress={progress} range={[0.1, 0.7]} stroke={c.soft} strokeWidth={0.5} />
         <DPath id={`${uid}-sunburst-ring-frame`} d="M0 -294 A294 294 0 1 1 0 294 A294 294 0 1 1 0 -294 Z" progress={progress} range={[0.3, 1]} stroke={c.soft} strokeWidth={0.5} strokeOpacity={0.7} />
       </g>
-      <g
-        id={`${uid}-sunburst-accent`}
-        stroke={c.bright}
-        strokeWidth={0.45}
-        strokeOpacity={0.55}
-        strokeLinecap="round"
-      >
+      {/* Acentos estáticos: el contre-rotado lento no era perceptible y costaba
+          un repintado SVG adicional por fotograma. */}
+      <g stroke={c.bright} strokeWidth={0.45} strokeOpacity={0.55} strokeLinecap="round">
         {SUNBURST_ACCENT.map((d, i) => (
-          <path key={i} className="hb-sunburst-accent-ray" d={d} />
+          <path key={i} d={d} />
         ))}
       </g>
     </svg>
@@ -266,25 +246,10 @@ export function Niche({
 }) {
   const c = toneColors[tone];
   const uid = useId().replace(/:/g, "");
-  const rootRef = useRef<HTMLDivElement>(null);
   const accent = scenery ? SCENERY_TONES[scenery].accent : c.soft;
 
-  useAtelierGsap(
-    rootRef,
-    () => {
-      gsap.utils.selector(rootRef)(".hb-wisp").forEach((path, i) => {
-        gsap.fromTo(
-          path,
-          { strokeDashoffset: 1, opacity: 0 },
-          { strokeDashoffset: -1, opacity: 0.85, duration: 3.4, delay: i * 2.3, ease: "sine.inOut", repeat: -1, repeatDelay: 3.6 }
-        );
-      });
-    },
-    [uid, wisps]
-  );
-
   return (
-    <div ref={rootRef} className={cn("relative aspect-[3/4] w-full", className)}>
+    <div className={cn("relative aspect-[3/4] w-full", className)}>
       <svg viewBox="0 0 300 400" className="absolute inset-0 h-full w-full" fill="none" aria-hidden>
         <defs>
           <clipPath id={`${uid}-c`}>
@@ -315,7 +280,7 @@ export function Niche({
         </Fade>
         {rays && (
           <g id={`${uid}-niche-rays`} clipPath={`url(#${uid}-c)`}>
-            <Rays cx={150} cy={340} r1={64} r2={330} a0={-170} a1={-10} count={17} progress={progress} stroke={c.soft} strokeWidth={0.6} strokeOpacity={0.5} range={[0.35, 1]} shortFactor={0.7} />
+            <Rays cx={150} cy={340} r1={64} r2={330} a0={-170} a1={-10} count={11} progress={progress} stroke={c.soft} strokeWidth={0.6} strokeOpacity={0.36} range={[0.35, 1]} shortFactor={0.7} />
           </g>
         )}
         {scenery && (
@@ -349,6 +314,7 @@ export function Niche({
               stroke={c.bright}
               strokeWidth={1}
               strokeLinecap="round"
+              style={{ animationDelay: `${i * 2.3}s` }}
             />
           ))}
         </svg>

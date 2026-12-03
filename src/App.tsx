@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import type { Perfume } from "./data";
 import { createLenis, getLenis, scrollToId } from "./lib/lenis";
 import { Atelier } from "./components/atelier/Atelier";
@@ -7,7 +7,6 @@ import { Explorer } from "./components/Explorer";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { HummingbirdFlight } from "./components/HummingbirdFlight";
 import { NewArrivals } from "./components/NewArrivals";
 import { Screensaver } from "./components/Screensaver";
 import { ScentChamber } from "./components/perfume/ScentChamber";
@@ -26,8 +25,6 @@ export default function App() {
   const [perfume, setPerfume] = useState<Perfume | null>(null);
   const [saver, setSaver] = useState(false);
   const [atelier, setAtelier] = useState(false);
-  const [flight, setFlight] = useState({ id: 0, on: false });
-  const fly = useCallback(() => setFlight((f) => ({ id: f.id + 1, on: true })), []);
   const lastActivity = useRef(Date.now());
   const autoTriggered = useRef(false);
 
@@ -60,13 +57,9 @@ export default function App() {
     };
   }, [saver]);
 
-  const openPerfume = useCallback(
-    (p: Perfume) => {
-      setPerfume(p);
-      fly();
-    },
-    [fly]
-  );
+  const openPerfume = useCallback((p: Perfume) => {
+    setPerfume(p);
+  }, []);
 
   const closeChamber = useCallback(() => setPerfume(null), []);
 
@@ -87,56 +80,50 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-ivory text-ink">
-      <Header
-        onNavigate={(id) => (id === "inicio" ? window.scrollTo({ top: 0, behavior: "smooth" }) : scrollToId(id))}
-        onScreensaver={startSaver}
-        onAtelier={() => setAtelier(true)}
-      />
-      <main>
-        <Hero
-          onExplore={() => scrollToId("explorar")}
-          onNews={() => scrollToId("nuevos")}
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-ivory text-ink">
+        <Header
+          onNavigate={(id) => (id === "inicio" ? window.scrollTo({ top: 0, behavior: "smooth" }) : scrollToId(id))}
+          onScreensaver={startSaver}
           onAtelier={() => setAtelier(true)}
         />
-        <NewArrivals onOpen={openPerfume} />
-        <Explorer onOpen={openPerfume} onOpenAtelier={() => setAtelier(true)} />
-      </main>
-      <Footer onScreensaver={startSaver} />
-
-      <AnimatePresence>
-        {perfume && (
-          <ScentChamber
-            key="chamber"
-            perfume={perfume}
-            onClose={closeChamber}
-            onSelect={openPerfume}
+        <main>
+          <Hero
+            onExplore={() => scrollToId("explorar")}
+            onNews={() => scrollToId("nuevos")}
+            onAtelier={() => setAtelier(true)}
           />
-        )}
-      </AnimatePresence>
+          <NewArrivals onOpen={openPerfume} />
+          <Explorer onOpen={openPerfume} onOpenAtelier={() => setAtelier(true)} />
+        </main>
+        <Footer onScreensaver={startSaver} />
 
-      <AnimatePresence>{saver && <Screensaver key="saver" onExit={exitSaver} />}</AnimatePresence>
+        <AnimatePresence>
+          {perfume && (
+            <ScentChamber
+              key="chamber"
+              perfume={perfume}
+              onClose={closeChamber}
+              onSelect={openPerfume}
+            />
+          )}
+        </AnimatePresence>
 
-      <AnimatePresence>
-        {atelier && (
-          <Atelier
-            key="atelier"
-            onClose={() => setAtelier(false)}
-            onOpen={(p) => {
-              setAtelier(false);
-              openPerfume(p);
-            }}
-          />
-        )}
-      </AnimatePresence>
+        <AnimatePresence>{saver && <Screensaver key="saver" onExit={exitSaver} />}</AnimatePresence>
 
-      {flight.on && (
-        <HummingbirdFlight
-          key={flight.id}
-          flightId={flight.id}
-          onDone={() => setFlight((f) => ({ ...f, on: false }))}
-        />
-      )}
-    </div>
+        <AnimatePresence>
+          {atelier && (
+            <Atelier
+              key="atelier"
+              onClose={() => setAtelier(false)}
+              onOpen={(p) => {
+                setAtelier(false);
+                openPerfume(p);
+              }}
+            />
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }

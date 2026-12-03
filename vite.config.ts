@@ -16,4 +16,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  server: {
+    // Solo desarrollo: escuchar en todas las interfaces y aceptar el host de
+    // previsualización del entorno (no afecta al build de producción).
+    host: "0.0.0.0",
+    allowedHosts: true,
+  },
 });
