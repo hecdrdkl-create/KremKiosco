@@ -23,8 +23,12 @@ import {
   HB_HEAD,
   HB_NEAR_TIP,
   HB_NEAR_WING,
+  HB_PERCHED_BODY,
   HB_PERCHED_FAR_WING,
   HB_PERCHED_NEAR_WING,
+  HB_PERCHED_TAIL,
+  HB_PERCHED_TAIL_LINES,
+  HB_FILIGREE_PERCHED,
   HB_PERCH_BRANCH,
   HB_SPARKLES,
   HB_TAIL,
@@ -96,7 +100,7 @@ function Group({
             range={[s, e]}
             fillRange={[s + (e - s) * 0.55, Math.min(1, e + 0.05)]}
             fill={f.fill}
-            stroke={GOLD}
+            stroke={f.seam ? GOLD : f.fill}
             strokeWidth={strokeWidth}
           />
         );
@@ -159,7 +163,7 @@ export function Hummingbird({
   const showGlow = glow || activePose === "hover";
 
   const allHover = [...HB_FAR_WING, ...HB_TAIL, ...HB_BODY, ...HB_NEAR_WING, ...HB_HEAD, ...HB_CROWN];
-  const allPerched = [...HB_PERCHED_FAR_WING, ...HB_TAIL, ...HB_BODY, ...HB_PERCHED_NEAR_WING, ...HB_HEAD, ...HB_CROWN];
+  const allPerched = [...HB_PERCHED_FAR_WING, ...HB_PERCHED_TAIL, ...HB_PERCHED_BODY, ...HB_PERCHED_NEAR_WING, ...HB_HEAD, ...HB_CROWN];
   const silhouette = isPerched ? allPerched : allHover;
 
   const farWingClass =
@@ -290,17 +294,18 @@ export function Hummingbird({
         </g>
         <g id={`${uid}-hummingbird-tail`}>
           <g className="hb-perch-tail">
-            <Group facets={HB_TAIL} window={[0.42, 0.72]} progress={progress} strokeWidth={strokeWidth} />
-            <Filigree lines={HB_TAIL_LINES} progress={progress} strokeWidth={strokeWidth} opacity={0.5} />
+            <Group facets={HB_PERCHED_TAIL} window={[0.42, 0.72]} progress={progress} strokeWidth={strokeWidth} />
+            <Filigree lines={HB_PERCHED_TAIL_LINES} progress={progress} strokeWidth={strokeWidth} opacity={0.5} />
           </g>
         </g>
         <g id={`${uid}-hummingbird-body`}>
-          <Group facets={HB_BODY} window={[0.22, 0.58]} progress={progress} strokeWidth={strokeWidth} />
+          <Group facets={HB_PERCHED_BODY} window={[0.22, 0.58]} progress={progress} strokeWidth={strokeWidth} />
         </g>
-        <Filigree lines={HB_FILIGREE_BODY} progress={progress} strokeWidth={strokeWidth} opacity={0.45} />
+        <Filigree lines={HB_FILIGREE_PERCHED} progress={progress} strokeWidth={strokeWidth} opacity={0.45} />
         <g id={`${uid}-hummingbird-wings-near`}>
           <g className={nearWingClass}>
             <Group facets={HB_PERCHED_NEAR_WING} window={[0.48, 0.9]} progress={progress} strokeWidth={strokeWidth} />
+            <Filigree lines={HB_FILIGREE_PERCHED} progress={progress} strokeWidth={strokeWidth} opacity={0.5} />
           </g>
         </g>
         {headAndBeak}

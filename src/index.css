@@ -298,40 +298,40 @@ body {
 .hb-crisp { shape-rendering: geometricPrecision; }
 
 .hb-bob { animation: hb-bob8 3.4s ease-in-out infinite; }
-.hb-pitch { transform-origin: 130px 120px; animation: hb-pitch 3.4s ease-in-out infinite; }
-.hb-pitch-fast { transform-origin: 130px 120px; animation: hb-pitch 1.7s ease-in-out infinite; }
+.hb-pitch { transform-origin: 120px 126px; animation: hb-pitch 3.4s ease-in-out infinite; }
+.hb-pitch-fast { transform-origin: 120px 126px; animation: hb-pitch 1.7s ease-in-out infinite; }
 
 .hb-wing-near {
-  transform-origin: 134px 102px;
+  transform-origin: 126px 100px;
   animation: hb-beat-near var(--hb-beat, 0.66s) cubic-bezier(0.45, 0.02, 0.5, 1) infinite;
 }
 .hb-wing-far {
-  transform-origin: 120px 96px;
+  transform-origin: 112px 88px;
   animation: hb-beat-far var(--hb-beat, 0.66s) cubic-bezier(0.45, 0.02, 0.5, 1) infinite;
   animation-delay: calc(var(--hb-beat, 0.66s) * -0.32);
 }
-.hb-wing-tip-near { transform-origin: 134px 102px; animation: hb-tip-lag calc(var(--hb-beat, 0.66s) * 1.02) ease-in-out infinite; animation-delay: calc(var(--hb-beat, 0.66s) * -0.18); }
-.hb-wing-tip-far { transform-origin: 120px 96px; animation: hb-tip-lag calc(var(--hb-beat, 0.66s) * 1.02) ease-in-out infinite reverse; }
+.hb-wing-tip-near { transform-origin: 126px 100px; animation: hb-tip-lag calc(var(--hb-beat, 0.66s) * 1.02) ease-in-out infinite; animation-delay: calc(var(--hb-beat, 0.66s) * -0.18); }
+.hb-wing-tip-far { transform-origin: 112px 88px; animation: hb-tip-lag calc(var(--hb-beat, 0.66s) * 1.02) ease-in-out infinite reverse; }
 .hb-wing-glide {
-  transform-origin: 134px 102px;
+  transform-origin: 126px 100px;
   animation: hb-glide-near 1.15s ease-in-out infinite;
 }
 .hb-wing-glide-far {
-  transform-origin: 120px 96px;
+  transform-origin: 112px 88px;
   animation: hb-glide-near 1.15s ease-in-out infinite reverse;
 }
-.hb-ghost-near { transform-origin: 134px 102px; animation: hb-ghost-pulse var(--hb-beat, 0.66s) ease-in-out infinite; }
-.hb-ghost-far { transform-origin: 120px 96px; animation: hb-ghost-pulse var(--hb-beat, 0.66s) ease-in-out infinite reverse; }
+.hb-ghost-near { transform-origin: 126px 100px; animation: hb-ghost-pulse var(--hb-beat, 0.66s) ease-in-out infinite; }
+.hb-ghost-far { transform-origin: 112px 88px; animation: hb-ghost-pulse var(--hb-beat, 0.66s) ease-in-out infinite reverse; }
 
-.hb-tail { transform-origin: 182px 168px; animation: hb-tail-wag 1.65s ease-in-out infinite; }
-.hb-head-hover { transform-origin: 96px 88px; animation: hb-head-counter 3.4s ease-in-out infinite; }
-.hb-head-peek { transform-origin: 96px 88px; animation: hb-head-peek 7.5s ease-in-out infinite; }
+.hb-tail { transform-origin: 140px 150px; animation: hb-tail-wag 1.65s ease-in-out infinite; }
+.hb-head-hover { transform-origin: 98px 84px; animation: hb-head-counter 3.4s ease-in-out infinite; }
+.hb-head-peek { transform-origin: 98px 84px; animation: hb-head-peek 7.5s ease-in-out infinite; }
 .hb-gorget { animation: hb-gorget 3.8s ease-in-out infinite; }
 .hb-sheen-sweep { animation: hb-sheen-sweep 6.2s ease-in-out infinite; }
 
 .hb-perch-body { transform-origin: 132px 186px; animation: hb-perch-breathe-v2 4.4s ease-in-out infinite; }
-.hb-perch-tail { transform-origin: 182px 168px; animation: hb-perch-tail-flick 7.8s ease-in-out infinite; }
-.hb-perch-head { transform-origin: 96px 88px; animation: hb-perch-head-turn 9.2s var(--ease-silk) infinite; }
+.hb-perch-tail { transform-origin: 140px 150px; animation: hb-perch-tail-flick 7.8s ease-in-out infinite; }
+.hb-perch-head { transform-origin: 98px 84px; animation: hb-perch-head-turn 9.2s var(--ease-silk) infinite; }
 .hb-perch-wing { transform-origin: 124px 96px; animation: hb-perch-wing-settle 7.6s var(--ease-silk) infinite; transition: transform 0.7s var(--ease-silk); }
 .hb-perch-wing-far { transform-origin: 124px 88px; transition: transform 0.7s var(--ease-silk); }
 .group:hover .hb-perch-wing,
@@ -340,8 +340,8 @@ body {
 .hb-interactive:hover .hb-perch-wing-far { transform: rotate(-16deg) translateY(-2px); }
 .group:hover .hb-wing-hover-react,
 .hb-interactive:hover .hb-wing-hover-react { animation-duration: 0.42s; }
-.hb-seal-wing-near { transform-origin: 134px 102px; }
-.hb-seal-wing-far { transform-origin: 120px 96px; }
+.hb-seal-wing-near { transform-origin: 126px 100px; }
+.hb-seal-wing-far { transform-origin: 112px 88px; }
 .group:hover .hb-seal-wing-near,
 .hb-interactive:hover .hb-seal-wing-near { animation: hb-beat-near 0.6s ease-in-out infinite; }
 .group:hover .hb-seal-wing-far,
