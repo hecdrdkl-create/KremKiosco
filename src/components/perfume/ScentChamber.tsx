@@ -483,7 +483,7 @@ function ChamberBody({ perfume, onSelect }: { perfume: Perfume; onSelect: (p: Pe
             {related.map((r, i) => (
               <Reveal key={r.id} delay={i * 0.1}>
                 <button onClick={() => onSelect(r)} className="group block w-full text-left" aria-label={`Ver ${r.name}`}>
-                  <div className="mx-auto w-[88%] transition-transform duration-700 group-hover:-translate-y-1">
+                  <div className="mx-auto w-[88%] transition-transform duration-[250ms] group-hover:-translate-y-1">
                     <Niche rays={false}>
                       <Bottle shape={r.bottle.shape} liquid={r.bottle.liquid} />
                     </Niche>
@@ -577,7 +577,7 @@ export function ScentChamber({
         </div>
         <button
           onClick={onClose}
-          className="group flex min-h-12 shrink-0 items-center gap-3 whitespace-nowrap border border-oldgold/60 px-4 text-ink transition-colors duration-500 hover:bg-ink hover:text-goldline sm:px-5"
+          className="group flex min-h-12 shrink-0 items-center gap-3 whitespace-nowrap border border-oldgold/60 px-4 text-ink transition-colors duration-200 hover:bg-ink hover:text-goldline sm:px-5"
         >
           <span className="eyebrow text-[0.62rem]">
             <span className="hidden sm:inline">Volver al catálogo</span>

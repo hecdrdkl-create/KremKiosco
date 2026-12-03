@@ -6,12 +6,13 @@ import { cn } from "../../utils/cn";
 import { DPath, DRect, Fade } from "./DPath";
 import { Hummingbird } from "./Hummingbird";
 import { NicheScenery, SCENERY_TONES } from "./Scenery";
+import { T } from "../../lib/tokens";
 
 export type Tone = "light" | "dark";
 
 export const toneColors: Record<Tone, { line: string; bright: string; soft: string }> = {
-  light: { line: "#C5A059", bright: "#D4AF37", soft: "#D9BC6A" },
-  dark: { line: "#D4AF37", bright: "#E6C770", soft: "#C5A059" },
+  light: { line: T.oldgold, bright: T.champagne, soft: T.goldMid },
+  dark: { line: T.champagne, bright: T.goldline, soft: T.oldgold },
 };
 
 /** Degradado dorado metálico y sereno para trazos principales (filigrana de joyería). */
@@ -20,16 +21,16 @@ export function GoldStrokeDefs({ id, tone }: { id: string; tone: Tone }) {
     <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
       {tone === "light" ? (
         <>
-          <stop offset="0" stopColor="#A98228" />
-          <stop offset="0.45" stopColor="#E6C770" />
-          <stop offset="0.7" stopColor="#C5A059" />
-          <stop offset="1" stopColor="#A98228" />
+          <stop offset="0" stopColor={T.goldDeep} />
+          <stop offset="0.45" stopColor={T.goldline} />
+          <stop offset="0.7" stopColor={T.oldgold} />
+          <stop offset="1" stopColor={T.goldDeep} />
         </>
       ) : (
         <>
-          <stop offset="0" stopColor="#F0DC9A" />
-          <stop offset="0.5" stopColor="#D4AF37" />
-          <stop offset="1" stopColor="#B08A2E" />
+          <stop offset="0" stopColor={T.goldPale} />
+          <stop offset="0.5" stopColor={T.champagne} />
+          <stop offset="1" stopColor={T.goldShade} />
         </>
       )}
     </linearGradient>
@@ -259,13 +260,13 @@ export function Niche({
           <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="0" y2="1">
             {tone === "light" ? (
               <>
-                <stop offset="0" stopColor="#F3EFE6" stopOpacity="0.95" />
-                <stop offset="1" stopColor="#EAE3D2" stopOpacity="0.75" />
+                <stop offset="0" stopColor={T.alabaster} stopOpacity="0.95" />
+                <stop offset="1" stopColor={T.silk} stopOpacity="0.75" />
               </>
             ) : (
               <>
-                <stop offset="0" stopColor="#D4AF37" stopOpacity="0.10" />
-                <stop offset="1" stopColor="#D4AF37" stopOpacity="0.02" />
+                <stop offset="0" stopColor={T.champagne} stopOpacity="0.10" />
+                <stop offset="1" stopColor={T.champagne} stopOpacity="0.02" />
               </>
             )}
           </linearGradient>

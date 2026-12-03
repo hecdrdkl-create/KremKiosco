@@ -3,6 +3,8 @@
  * Facetas planas + filigrana dorada + parche de gorguera iridiscente.
  * Soporta vuelo suspendido (alas abiertas) y postura posada (alas plegadas y garras).
  */
+
+import { T } from "../../lib/tokens";
 export const HB_VIEWBOX = "0 0 240 226";
 
 export type Facet = {
@@ -18,13 +20,13 @@ const P = (pts: [number, number][]) => "M" + pts.map((p) => p.join(" ")).join("L
 const E = {
   abyss: "#032B1F",
   deep: "#064E3B",
-  emerald: "#046307",
+  emerald: T.emerald,
   forest: "#0B6B3A",
   pine: "#0A5C33",
-  teal: "#0D9488",
+  teal: T.teal,
   tealDeep: "#0F766E",
   lagoon: "#14A89B",
-  mint: "#10B981",
+  mint: T.mint,
   mintLight: "#34D399",
   foam: "#7DF0C0",
   jade: "#0A8F6A",
@@ -157,8 +159,8 @@ export const HB_AIR_TRAILS = [
 ];
 
 export const HB_BEAK: Facet[] = [
-  { d: P([[67, 80], [6, 101], [67, 87]]), fill: "#E6C770", layer: "beak" },
-  { d: P([[67, 87], [6, 101], [68, 92]]), fill: "#B8924A", layer: "beak" },
+  { d: P([[67, 80], [6, 101], [67, 87]]), fill: T.goldline, layer: "beak" },
+  { d: P([[67, 87], [6, 101], [68, 92]]), fill: T.goldDim, layer: "beak" },
 ];
 
 /** Arista superior del pico — hilo de luz. */
@@ -178,4 +180,4 @@ export const HB_SPARKLES: { cx: number; cy: number; s: number; delay: string; st
   { cx: 208, cy: 170, s: 2.8, delay: "0.4s" },
 ];
 
-export const GOLD = "#D4AF37";
+export const GOLD = T.champagne;

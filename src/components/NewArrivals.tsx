@@ -156,7 +156,7 @@ export function NewArrivals({ onOpen }: { onOpen: (p: Perfume) => void }) {
   if (!current) return null;
 
   return (
-    <section id="nuevos" ref={sectionRef} className="bg-salon relative isolate overflow-hidden px-5 pb-24 pt-28 text-ivory sm:px-8 wide:px-12">
+    <section id="nuevos" ref={sectionRef} className="cv-block bg-salon relative isolate overflow-hidden px-5 pb-24 pt-28 text-ivory sm:px-8 wide:px-12">
       <div
         className="pointer-events-none absolute left-1/2 top-[24%] -z-10 h-[max(120vmax,1000px)] w-[max(120vmax,1000px)] -translate-x-1/2 -translate-y-1/2 opacity-[0.22] [mask-image:radial-gradient(circle,#000_14%,transparent_58%)]"
         aria-hidden

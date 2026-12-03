@@ -4,6 +4,7 @@ import type { BottleShape, LiquidId } from "../../data/types";
 import { ONE } from "../../lib/draw";
 import { cn } from "../../utils/cn";
 import { DPath, Fade } from "./DPath";
+import { T } from "../../lib/tokens";
 
 /** Paletas de cristal y licor: luz, medio, profundo. */
 const LIQUIDS: Record<LiquidId, [string, string, string]> = {
@@ -93,8 +94,8 @@ const SPECS: Record<BottleShape, Spec> = {
   },
 };
 
-const GOLD = "#D4AF37";
-const GOLD_DARK = "#8A6A22";
+const GOLD = T.champagne;
+const GOLD_DARK = T.goldDark;
 
 export function Bottle({
   shape,
@@ -133,15 +134,15 @@ export function Bottle({
         </linearGradient>
         <linearGradient id={`${uid}-gold`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#F6E3A1" />
-          <stop offset="0.45" stopColor="#D4AF37" />
-          <stop offset="1" stopColor="#8A6A22" />
+          <stop offset="0.45" stopColor={T.champagne} />
+          <stop offset="1" stopColor={T.goldDark} />
         </linearGradient>
         <clipPath id={`${uid}-clip`}>
           <path d={spec.body} />
         </clipPath>
       </defs>
 
-      <ellipse cx="100" cy="294" rx="66" ry="4" fill="#2C2519" opacity="0.16" />
+      <ellipse cx="100" cy="294" rx="66" ry="4" fill={T.ink} opacity="0.16" />
 
       <g id={`${uid}-bottle-neck`}>
         {spec.neck && (
@@ -163,13 +164,13 @@ export function Bottle({
           d={spec.body}
           progress={progress}
           range={[0.12, 0.62]}
-          stroke="#FAF7F2"
+          stroke={T.ivory}
           strokeWidth={0.65}
           strokeOpacity={0.55}
           transform={`translate(${(0.1 * cx).toFixed(1)} ${(0.1 * cy).toFixed(1)}) scale(0.9)`}
         />
         {spec.extras?.map((d, i) => (
-          <DPath key={i} d={d} progress={progress} range={[0.45, 0.85]} stroke="#FAF7F2" strokeWidth={0.6} strokeOpacity={0.5} />
+          <DPath key={i} d={d} progress={progress} range={[0.45, 0.85]} stroke={T.ivory} strokeWidth={0.6} strokeOpacity={0.5} />
         ))}
       </g>
 

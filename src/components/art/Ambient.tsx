@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { FamilyId } from "../../data";
+import { T } from "../../lib/tokens";
 
 /**
  * Partículas ambientales vivas por universo olfativo.
@@ -229,7 +230,7 @@ function renderShape(pt: Particle, i: number) {
       return (
         <g key={i}>
           <path d={`M0 0 C${-s} ${-s * 0.6} ${-s} ${-s * 2} 0 ${-s * 2.6} C${s} ${-s * 2} ${s} ${-s * 0.6} 0 0 Z`} {...common} />
-          <path d={`M0 ${-s * 0.2} V${-s * 2.2}`} stroke="#FFF6D8" strokeWidth={0.4} strokeOpacity={0.6} fill="none" />
+          <path d={`M0 ${-s * 0.2} V${-s * 2.2}`} stroke={T.lightPale} strokeWidth={0.4} strokeOpacity={0.6} fill="none" />
         </g>
       );
     case "ring":

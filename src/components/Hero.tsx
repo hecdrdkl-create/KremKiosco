@@ -76,7 +76,7 @@ export function Hero({ onExplore, onNews, onAtelier }: { onExplore: () => void; 
         </AnimatePresence>
         {/* velo de atmósfera para las familias oscuras: tinte lavanda/arena que conserva su carácter */}
         <div
-          className="absolute inset-0 transition-opacity duration-[900ms]"
+          className="absolute inset-0 transition-opacity duration-[600ms]"
           style={{
             backgroundColor:
               currentScene.family === "oud"

@@ -32,6 +32,7 @@ import {
   HB_VIEWBOX,
   type Facet,
 } from "./hummingbird-data";
+import { T } from "../../lib/tokens";
 
 export type HummingbirdPose = "hover" | "perched" | "gliding" | "seal";
 export type HummingbirdBeat = "calm" | "vivid" | "frenzy";
@@ -190,7 +191,7 @@ export function Hummingbird({
         <g id={`${uid}-hummingbird-beak`}>
           <Group facets={HB_BEAK} window={[0, 0.28]} progress={progress} strokeWidth={strokeWidth} />
           {/* arista de luz del pico */}
-          <DPath d={HB_BEAK_RIDGE} progress={progress} range={[0.2, 0.5]} stroke="#FFF6D8" strokeWidth={strokeWidth * 0.5} strokeOpacity={0.85} className={isAnimated ? "hb-beak-glint" : undefined} />
+          <DPath d={HB_BEAK_RIDGE} progress={progress} range={[0.2, 0.5]} stroke={T.lightPale} strokeWidth={strokeWidth * 0.5} strokeOpacity={0.85} className={isAnimated ? "hb-beak-glint" : undefined} />
         </g>
         {/* gorguera iridiscente */}
         <DPath
@@ -208,8 +209,8 @@ export function Hummingbird({
         <Fade progress={progress} range={[0.82, 1]}>
           <g className={isAnimated ? "hb-eye-blink" : undefined}>
             <circle cx={HB_EYE.cx - 0.6} cy={HB_EYE.cy + 0.7} r={HB_EYE.r + 0.9} fill="none" stroke={GOLD} strokeWidth={strokeWidth * 0.55} opacity={0.75} />
-            <circle cx={HB_EYE.cx} cy={HB_EYE.cy} r={HB_EYE.r} fill="#FAF7F2" stroke={GOLD} strokeWidth={strokeWidth * 0.9} />
-            <circle cx={HB_EYE.cx} cy={HB_EYE.cy} r={1.55} fill="#1c160d" />
+            <circle cx={HB_EYE.cx} cy={HB_EYE.cy} r={HB_EYE.r} fill={T.ivory} stroke={GOLD} strokeWidth={strokeWidth * 0.9} />
+            <circle cx={HB_EYE.cx} cy={HB_EYE.cy} r={1.55} fill={T.umber} />
             <circle cx={HB_EYE.cx} cy={HB_EYE.cy} r={2.15} fill="none" stroke="#0D9488" strokeWidth={0.5} opacity={0.7} />
             <circle className={isAnimated ? "hb-eye-glint" : undefined} cx={HB_EYE_GLINT.cx} cy={HB_EYE_GLINT.cy} r={HB_EYE_GLINT.r} fill="#FFFFFF" />
           </g>
@@ -279,7 +280,7 @@ export function Hummingbird({
           />
         ))}
       {HB_FEET.map((d, i) => (
-        <DPath key={i} d={d} progress={progress} range={[0.45, 0.85]} stroke="#B8924A" strokeWidth={strokeWidth * 1.45} />
+        <DPath key={i} d={d} progress={progress} range={[0.45, 0.85]} stroke={T.goldDim} strokeWidth={strokeWidth * 1.45} />
       ))}
       <g className="hb-perch-body">
         <g id={`${uid}-hummingbird-wings-far`}>
@@ -346,8 +347,8 @@ export function Hummingbird({
         </linearGradient>
         <linearGradient id={`${uid}-sheen`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#FFFFFF" stopOpacity="0" />
-          <stop offset="0.42" stopColor="#FFF6D8" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#FFF6D8" stopOpacity="0.85" />
+          <stop offset="0.42" stopColor={T.lightPale} stopOpacity="0" />
+          <stop offset="0.5" stopColor={T.lightPale} stopOpacity="0.85" />
           <stop offset="0.58" stopColor="#FFFFFF" stopOpacity="0" />
           <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
@@ -399,7 +400,7 @@ export function Hummingbird({
                 ) : (
                   <path
                     d={`M${sp.cx} ${sp.cy - sp.s} L${sp.cx + sp.s * 0.42} ${sp.cy - sp.s * 0.42} L${sp.cx + sp.s} ${sp.cy} L${sp.cx + sp.s * 0.42} ${sp.cy + sp.s * 0.42} L${sp.cx} ${sp.cy + sp.s} L${sp.cx - sp.s * 0.42} ${sp.cy + sp.s * 0.42} L${sp.cx - sp.s} ${sp.cy} L${sp.cx - sp.s * 0.42} ${sp.cy - sp.s * 0.42} Z`}
-                    fill="#E6C770"
+                    fill={T.goldline}
                   />
                 )}
                 <circle cx={sp.cx} cy={sp.cy} r={sp.s * 0.22} fill="#FFFBEA" />

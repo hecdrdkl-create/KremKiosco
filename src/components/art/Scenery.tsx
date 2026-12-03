@@ -7,6 +7,7 @@ import { cn } from "../../utils/cn";
 import { DPath, Fade } from "./DPath";
 import { AmbientParticles } from "./Ambient";
 import type { Tone } from "./Ornaments";
+import { T } from "../../lib/tokens";
 
 export interface SceneryTheme {
   family: FamilyId;
@@ -119,8 +120,8 @@ export function NicheScenery({
   const rootRef = useRef<SVGGElement>(null);
   const isLight = tone === "light";
   const t = SCENERY_TONES[family];
-  const gold = isLight ? "#B8924A" : "#E6C770";
-  const goldSoft = isLight ? "#C5A059" : "#D4AF37";
+  const gold = isLight ? T.goldDim : T.goldline;
+  const goldSoft = isLight ? T.oldgold : T.champagne;
   const dim = family === "oud" || family === "cuero";
 
   usePaletteVars(
@@ -146,9 +147,9 @@ export function NicheScenery({
           <stop offset="1" stopColor={t.accent} stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`${uid}-shaft`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFF6D8" stopOpacity="0.55" />
-          <stop offset="0.55" stopColor="#FFF6D8" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#FFF6D8" stopOpacity="0" />
+          <stop offset="0" stopColor={T.lightPale} stopOpacity="0.55" />
+          <stop offset="0.55" stopColor={T.lightPale} stopOpacity="0.16" />
+          <stop offset="1" stopColor={T.lightPale} stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -226,13 +227,13 @@ export function NicheScenery({
             { x: 174, h: 282 }, { x: 198, h: 266 }, { x: 222, h: 242 }, { x: 246, h: 218 },
           ].map((st, idx) => (
             <g key={idx} className="hb-sway" style={{ ["--dur" as string]: `${5.5 + (idx % 4) * 0.8}s`, ["--del" as string]: `${idx * -0.6}s` }}>
-              <DPath d={`M${st.x} 372 Q${st.x + (idx % 2 ? 8 : -8)} ${(372 + st.h) / 2} ${st.x} ${st.h}`} progress={progress} range={[0.2 + idx * 0.04, 0.78]} stroke="#4F7A46" strokeWidth={1.05} />
+              <DPath d={`M${st.x} 372 Q${st.x + (idx % 2 ? 8 : -8)} ${(372 + st.h) / 2} ${st.x} ${st.h}`} progress={progress} range={[0.2 + idx * 0.04, 0.78]} stroke={T.foliage} strokeWidth={1.05} />
               <Fade progress={progress} range={[0.45 + idx * 0.04, 0.95]}>
                 <g transform={`translate(${st.x} ${st.h})`}>
                   {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
                     <path key={a} transform={`rotate(${a})`} d="M0 0 C-4 -6 -4 -14 0 -18 C4 -14 4 -6 0 0 Z" fill={idx % 3 === 0 ? "#D97394" : idx % 3 === 1 ? "#F2B7C6" : "#F5E5D2"} stroke={gold} strokeWidth={0.6} />
                   ))}
-                  <circle cx="0" cy="0" r="3.4" fill="#D4AF37" stroke={gold} strokeWidth={0.55} />
+                  <circle cx="0" cy="0" r="3.4" fill={T.champagne} stroke={gold} strokeWidth={0.55} />
                 </g>
               </Fade>
             </g>
@@ -252,8 +253,8 @@ export function NicheScenery({
           </Fade>
           {/* enredadera que enmarca el arco */}
           <Fade progress={progress} range={[0.35, 0.95]}>
-            <path d="M46 372 C36 332 54 300 46 264 C40 234 54 208 48 182" stroke="#4F7A46" strokeWidth={1} fill="none" strokeOpacity={0.9} />
-            <path d="M254 372 C264 332 246 300 254 264 C260 234 246 208 252 182" stroke="#4F7A46" strokeWidth={1} fill="none" strokeOpacity={0.9} />
+            <path d="M46 372 C36 332 54 300 46 264 C40 234 54 208 48 182" stroke={T.foliage} strokeWidth={1} fill="none" strokeOpacity={0.9} />
+            <path d="M254 372 C264 332 246 300 254 264 C260 234 246 208 252 182" stroke={T.foliage} strokeWidth={1} fill="none" strokeOpacity={0.9} />
             {[
               [44, 340, -34], [50, 306, 28], [44, 272, -30], [50, 240, 26], [46, 208, -28],
               [256, 340, 34], [250, 306, -28], [256, 272, 30], [250, 240, -26], [254, 208, 28],
@@ -349,7 +350,7 @@ export function NicheScenery({
             </g>
           ))}
           <Fade progress={progress} range={[0.35, 0.9]}>
-            <path d="M36 210 Q84 226 116 196 M68 214 C62 190 84 186 88 206 Z M264 210 Q216 226 184 196 M232 214 C238 190 216 186 212 206 Z" fill="#4F7A46" opacity="0.8" stroke={gold} strokeWidth={0.8} />
+            <path d="M36 210 Q84 226 116 196 M68 214 C62 190 84 186 88 206 Z M264 210 Q216 226 184 196 M232 214 C238 190 216 186 212 206 Z" fill={T.foliage} opacity="0.8" stroke={gold} strokeWidth={0.8} />
             <path d="M36 352 Q150 326 264 352" fill="none" stroke={gold} strokeWidth={0.9} />
           </Fade>
           {[52, 92, 208, 248].map((px, i) => (
@@ -363,20 +364,20 @@ export function NicheScenery({
           </Fade>
           {/* pérgola de hojas sobre la escena */}
           <Fade progress={progress} range={[0.3, 0.95]}>
-            <path d="M36 170 Q92 150 150 162 Q208 174 264 152" stroke="#4F7A46" strokeWidth={1.1} fill="none" />
+            <path d="M36 170 Q92 150 150 162 Q208 174 264 152" stroke={T.foliage} strokeWidth={1.1} fill="none" />
             {[
               [52, 170, -24], [76, 164, 18], [104, 160, -20], [132, 160, 16],
               [168, 164, -16], [196, 168, 22], [224, 166, -18], [248, 158, 20],
             ].map(([x, y, rot], i) => (
               <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}>
-                <path d="M0 0 C-3 6 -8 8 -14 6 C-8 2 -4 0 0 0 Z" fill="#4F7A46" stroke={gold} strokeWidth={0.45} strokeOpacity={0.7} />
+                <path d="M0 0 C-3 6 -8 8 -14 6 C-8 2 -4 0 0 0 Z" fill={T.foliage} stroke={gold} strokeWidth={0.45} strokeOpacity={0.7} />
               </g>
             ))}
             {[
               [66, 170], [118, 160], [182, 164], [234, 166],
             ].map(([x, y], i) => (
               <g key={i} transform={`translate(${x} ${y})`}>
-                <path d="M0 0 V14" stroke="#4F7A46" strokeWidth={0.6} />
+                <path d="M0 0 V14" stroke={T.foliage} strokeWidth={0.6} />
                 <circle cx="0" cy="18" r="3.6" fill={i % 2 ? "#FFF6CF" : "#F6D453"} stroke={gold} strokeWidth={0.5} />
               </g>
             ))}
@@ -396,28 +397,28 @@ export function NicheScenery({
           <DPath d="M36 304 Q98 268 156 300 Q212 330 264 286" progress={progress} range={[0.2, 0.78]} stroke={gold} strokeWidth={1} />
           <DPath d="M36 336 Q108 308 174 332 Q224 350 264 322" progress={progress} range={[0.32, 0.86]} stroke={goldSoft} strokeWidth={0.85} />
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <DPath key={i} d={`M${150 - 43} ${196} A43 ${43} 0 0 1 ${150 + 43} 196`} progress={progress} range={[0.25 + i * 0.04, 0.75]} stroke="#FFF0BE" strokeWidth={0.65} strokeOpacity={0.4} transform={`rotate(${i * 22.5} 150 196)`} />
+            <DPath key={i} d={`M${150 - 43} ${196} A43 ${43} 0 0 1 ${150 + 43} 196`} progress={progress} range={[0.25 + i * 0.04, 0.75]} stroke={T.lightCream} strokeWidth={0.65} strokeOpacity={0.4} transform={`rotate(${i * 22.5} 150 196)`} />
           ))}
           <DPath d="M84 316 L96 296 L108 316 M192 316 L204 296 L216 316" progress={progress} range={[0.4, 0.9]} stroke="#7A3C1B" strokeWidth={1.1} />
           {[74, 226].map((px, i) => (
             <Fade key={px} progress={progress} range={[0.5 + i * 0.07, 0.95]}>
-              <path d={`M${px} 152 L${px + 9} 152 L${px + 14} 157 L${px + 9} 162 L${px} 162 L${px - 5} 157 Z`} fill="#FFF0BE" stroke={gold} strokeWidth={0.7} />
+              <path d={`M${px} 152 L${px + 9} 152 L${px + 14} 157 L${px + 9} 162 L${px} 162 L${px - 5} 157 Z`} fill={T.lightCream} stroke={gold} strokeWidth={0.7} />
             </Fade>
           ))}
           {/* olas de calor sobre las dunas */}
           <g className="hb-shimmer" style={{ ["--dur" as string]: "6.5s" }} opacity="0.4">
-            <path d="M60 250 Q110 240 160 250 T260 250" stroke="#FFF0BE" strokeWidth={0.8} fill="none" strokeOpacity={0.6} />
+            <path d="M60 250 Q110 240 160 250 T260 250" stroke={T.lightCream} strokeWidth={0.8} fill="none" strokeOpacity={0.6} />
             <path d="M70 330 Q120 320 170 330 T270 330" stroke="#F7CE70" strokeWidth={0.7} fill="none" strokeOpacity={0.5} />
           </g>
           {/* constelación oriental */}
           <Fade progress={progress} range={[0.5, 1]}>
-            <g stroke="#FFF0BE" strokeWidth={0.5} strokeOpacity={0.45} fill="none">
+            <g stroke={T.lightCream} strokeWidth={0.5} strokeOpacity={0.45} fill="none">
               <path d="M78 150 L112 128 L144 142 L176 120 L204 134 L228 150" />
             </g>
             {[
               [78, 150], [112, 128], [144, 142], [176, 120], [204, 134], [228, 150],
             ].map(([x, y], i) => (
-              <path key={i} d={`M${x} ${y - 3} L${x + 3} ${y} L${x} ${y + 3} L${x - 3} ${y} Z`} fill="#FFF0BE" opacity={0.75} />
+              <path key={i} d={`M${x} ${y - 3} L${x + 3} ${y} L${x} ${y + 3} L${x - 3} ${y} Z`} fill={T.lightCream} opacity={0.75} />
             ))}
           </Fade>
           {/* palmeras del oasis */}
@@ -430,7 +431,7 @@ export function NicheScenery({
             </g>
           </Fade>
           {/* ondas de arena */}
-          <g stroke="#FFF0BE" strokeWidth={0.55} fill="none" opacity="0.4">
+          <g stroke={T.lightCream} strokeWidth={0.55} fill="none" opacity="0.4">
             <path d="M48 356 Q104 344 160 356 T252 354" />
             <path d="M64 366 Q116 356 168 366 T240 364" />
           </g>
@@ -457,7 +458,7 @@ export function NicheScenery({
           {/* lámpara / cristal de resina */}
           <Fade progress={progress} range={[0.5, 0.95]}>
             <path d="M150 232 L164 252 L156 276 H144 L136 252 Z" fill="#E0B45C" opacity="0.75" stroke={gold} strokeWidth={0.85} />
-            <circle cx="150" cy="258" r="7" fill="#FFF0BE" opacity="0.85" />
+            <circle cx="150" cy="258" r="7" fill={T.lightCream} opacity="0.85" />
           </Fade>
           {/* volutas de incienso en violeta humo */}
           <DPath d="M78 344 C64 300 94 278 78 240 C64 206 90 186 78 160" progress={progress} range={[0.32, 0.9]} stroke="#B49AD0" strokeWidth={0.9} strokeOpacity={0.8} />
@@ -472,7 +473,7 @@ export function NicheScenery({
             <g stroke={gold} fill="none">
               <path d="M150 20 V52" strokeWidth={0.6} />
               <path d="M138 52 H162 L156 70 H144 Z" fill="#E0B45C" fillOpacity="0.8" strokeWidth={0.8} />
-              <circle cx="150" cy="61" r="4" fill="#FFF0BE" />
+              <circle cx="150" cy="61" r="4" fill={T.lightCream} />
               <path d="M96 66 V88 M204 66 V88" strokeWidth={0.5} strokeOpacity={0.8} />
               <path d="M88 88 H104 L100 100 H92 Z M196 88 H212 L208 100 H200 Z" fill="#A77A45" fillOpacity="0.75" strokeWidth={0.65} />
             </g>
@@ -510,7 +511,7 @@ export function NicheScenery({
                 <g transform="translate(78 318)">
                   <path d="M-17 0 A17 11 0 0 1 17 0 Z" fill="#F2B7C6" stroke={gold} strokeWidth={0.7} />
                   <path d="M-17 3 A17 11 0 0 0 17 3 Z" fill="#E7A0B4" stroke={gold} strokeWidth={0.7} />
-                  <rect x="-16" y="0" width="32" height="3" fill="#FFF6D8" stroke={gold} strokeWidth={0.5} />
+                  <rect x="-16" y="0" width="32" height="3" fill={T.lightPale} stroke={gold} strokeWidth={0.5} />
                 </g>
                 <path d="M196 326 C210 306 224 300 238 304" stroke="#7A4329" strokeWidth={2.6} strokeLinecap="round" fill="none" />
                 <path d="M198 328 C212 310 224 304 236 308" stroke="#B0692C" strokeWidth={0.8} fill="none" />
@@ -703,12 +704,12 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
               </g>
             ))}
           </g>
-          <g id={`${uid}-pillar-caps`} fill="var(--pillar-fill)" fillOpacity="0.4" stroke="#C5A059" strokeWidth="0.7">
+          <g id={`${uid}-pillar-caps`} fill="var(--pillar-fill)" fillOpacity="0.4" stroke={T.oldgold} strokeWidth="0.7">
             {[55, 200, 1240, 1385].map((x, i) => (
               <path key={x} d={`M${x - 30} ${132 + (i % 2) * 45} L${x} ${90 + (i % 2) * 45} L${x + 30} ${132 + (i % 2) * 45} Z`} />
             ))}
           </g>
-          <g id={`${uid}-tree-rings`} className="hb-layer-back" stroke="#C5A059" strokeWidth="0.7">
+          <g id={`${uid}-tree-rings`} className="hb-layer-back" stroke={T.oldgold} strokeWidth="0.7">
             {[42, 68, 96, 126].map((r) => (
               <g key={r}>
                 <circle cx="195" cy="330" r={r} strokeOpacity="0.5" />
@@ -718,7 +719,7 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
               </g>
             ))}
           </g>
-          <g id={`${uid}-pine-layers`} className="hb-pine-layer" stroke="#C5A059" strokeWidth="0.85">
+          <g id={`${uid}-pine-layers`} className="hb-pine-layer" stroke={T.oldgold} strokeWidth="0.85">
             {[330, 415, 1025, 1110].map((tx, idx) => (
               <g key={tx}>
                 <path d={`M${tx} ${390 + (idx % 2) * 35} L${tx - 42} 500 H${tx - 20} L${tx - 54} 605 H${tx - 24} L${tx - 64} 720 H${tx + 64} L${tx + 24} 605 H${tx + 54} L${tx + 20} 500 H${tx + 42} Z`} fill="var(--pine-fill)" fillOpacity="0.34" />
@@ -726,7 +727,7 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
               </g>
             ))}
           </g>
-          <path id={`${uid}-forest-floor`} d="M0 700 H1440" stroke="#C5A059" strokeWidth="0.6" strokeOpacity="0.5" />
+          <path id={`${uid}-forest-floor`} d="M0 700 H1440" stroke={T.oldgold} strokeWidth="0.6" strokeOpacity="0.5" />
         </g>
       )}
 
@@ -734,18 +735,18 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
       {family === "floral" && (
         <g opacity="0.78">
           <g id={`${uid}-floral-fields`} className="hb-layer-back">
-            <path d="M0 610 Q240 550 480 595 T960 585 T1440 605 V720 H0 Z" fill="var(--layer-mid)" fillOpacity="0.35" stroke="#C5A059" strokeWidth="1" />
-            <path d="M0 660 Q260 610 520 648 T1040 638 T1440 656 V720 H0 Z" fill="var(--layer-front)" fillOpacity="0.18" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.65" />
-            <path d="M0 590 Q240 530 480 575 T960 565 T1440 585" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.5" />
+            <path d="M0 610 Q240 550 480 595 T960 585 T1440 605 V720 H0 Z" fill="var(--layer-mid)" fillOpacity="0.35" stroke={T.oldgold} strokeWidth="1" />
+            <path d="M0 660 Q260 610 520 648 T1040 638 T1440 656 V720 H0 Z" fill="var(--layer-front)" fillOpacity="0.18" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.65" />
+            <path d="M0 590 Q240 530 480 575 T960 565 T1440 585" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.5" />
           </g>
-          <g id={`${uid}-floral-stems`} className="hb-layer-mid" stroke="#4F7A46" strokeWidth="1.1" strokeLinecap="round">
+          <g id={`${uid}-floral-stems`} className="hb-layer-mid" stroke={T.foliage} strokeWidth="1.1" strokeLinecap="round">
             {[90, 175, 260, 345, 430, 1010, 1095, 1180, 1265, 1350].map((fx, i) => {
               const fy = 430 + (i % 3) * 42;
               return (
                 <g key={fx} className="hb-sway" style={{ ["--dur" as string]: `${5.5 + (i % 4) * 0.9}s`, ["--del" as string]: `${i * -0.5}s` }}>
                   <path d={`M${fx} 720 Q${fx + (i % 2 ? 18 : -18)} ${(720 + fy) / 2} ${fx} ${fy}`} />
-                  <path d={`M${fx + 4} ${(720 + fy) / 2} q12 -14 20 -5 q-10 12 -20 5 Z`} fill="var(--layer-mid)" fillOpacity="0.5" stroke="#C5A059" strokeWidth="0.55" />
-                  <path d={`M${fx - 4} ${(720 + fy) / 2 + 34} q-12 -14 -20 -5 q10 12 20 5 Z`} fill="var(--layer-mid)" fillOpacity="0.5" stroke="#C5A059" strokeWidth="0.55" />
+                  <path d={`M${fx + 4} ${(720 + fy) / 2} q12 -14 20 -5 q-10 12 -20 5 Z`} fill="var(--layer-mid)" fillOpacity="0.5" stroke={T.oldgold} strokeWidth="0.55" />
+                  <path d={`M${fx - 4} ${(720 + fy) / 2 + 34} q-12 -14 -20 -5 q10 12 20 5 Z`} fill="var(--layer-mid)" fillOpacity="0.5" stroke={T.oldgold} strokeWidth="0.55" />
                 </g>
               );
             })}
@@ -757,17 +758,17 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
                 <g key={fx} transform={`translate(${fx} ${fy})`}>
                   {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
                     <g key={a} transform={`rotate(${a})`}>
-                      <path d="M0 0 C-7 -11 -7 -26 0 -34 C7 -26 7 -11 0 0 Z" fill={i % 3 === 0 ? "var(--layer-front)" : "var(--layer-back)"} fillOpacity="0.55" stroke="#C5A059" strokeWidth="0.8" />
-                      <path d="M0 -4 C-1.5 -12 -1.5 -22 0 -29" stroke="#FFF6D8" strokeWidth="0.45" strokeOpacity="0.6" />
+                      <path d="M0 0 C-7 -11 -7 -26 0 -34 C7 -26 7 -11 0 0 Z" fill={i % 3 === 0 ? "var(--layer-front)" : "var(--layer-back)"} fillOpacity="0.55" stroke={T.oldgold} strokeWidth="0.8" />
+                      <path d="M0 -4 C-1.5 -12 -1.5 -22 0 -29" stroke={T.lightPale} strokeWidth="0.45" strokeOpacity="0.6" />
                     </g>
                   ))}
-                  <circle r="6" fill="#D4AF37" />
-                  <circle r="2.5" fill="#FFF6D8" fillOpacity="0.85" />
+                  <circle r="6" fill={T.champagne} />
+                  <circle r="2.5" fill={T.lightPale} fillOpacity="0.85" />
                 </g>
               );
             })}
           </g>
-          <g id={`${uid}-floral-pollen`} fill="#D4AF37" fillOpacity="0.65">
+          <g id={`${uid}-floral-pollen`} fill={T.champagne} fillOpacity="0.65">
             {[240, 520, 800, 1080, 1360].map((px, i) => (
               <path key={px} d={`M${px} ${300 + (i % 2) * 46} l5 5 l-5 5 l-5 -5 Z`} />
             ))}
@@ -792,13 +793,13 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
           </defs>
           <g id={`${uid}-sea-halo`} className="hb-layer-back">
             <circle cx="720" cy="300" r="250" fill={`url(#${uid}-sea-halo)`} />
-            <circle cx="720" cy="300" r="86" fill="var(--glow-fill)" fillOpacity="0.3" stroke="#C5A059" strokeWidth="0.8" />
-            <circle cx="720" cy="300" r="104" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.5" />
-            <circle cx="720" cy="300" r="124" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.3" strokeDasharray="3 9" />
+            <circle cx="720" cy="300" r="86" fill="var(--glow-fill)" fillOpacity="0.3" stroke={T.oldgold} strokeWidth="0.8" />
+            <circle cx="720" cy="300" r="104" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.5" />
+            <circle cx="720" cy="300" r="124" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.3" strokeDasharray="3 9" />
           </g>
           <g id={`${uid}-sea-horizon`} className="hb-layer-back" strokeLinecap="round">
-            <path d="M0 500 H1440" stroke="#C5A059" strokeWidth="1.1" strokeOpacity="0.7" />
-            <path d="M0 508 H1440" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.4" />
+            <path d="M0 500 H1440" stroke={T.oldgold} strokeWidth="1.1" strokeOpacity="0.7" />
+            <path d="M0 508 H1440" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.4" />
             <path d="M70 300 C180 265 290 315 410 280 M1030 280 C1150 315 1260 265 1370 300" stroke="#17618A" strokeWidth="1.1" strokeOpacity="0.7" />
             <path d="M90 336 C190 306 280 348 390 318 M1050 318 C1160 348 1250 306 1350 336" stroke="var(--layer-back)" strokeWidth="0.55" strokeOpacity="0.6" />
           </g>
@@ -831,40 +832,40 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
       {family === "citrica" && (
         <g opacity="0.8">
           <g id={`${uid}-citrus-sun`} className="hb-layer-back">
-            <circle cx="720" cy="230" r="130" fill="var(--layer-back)" fillOpacity="0.32" stroke="#C5A059" strokeWidth="1" />
-            <circle cx="720" cy="230" r="112" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.6" />
-            <circle cx="720" cy="230" r="150" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.3" strokeDasharray="3 10" />
+            <circle cx="720" cy="230" r="130" fill="var(--layer-back)" fillOpacity="0.32" stroke={T.oldgold} strokeWidth="1" />
+            <circle cx="720" cy="230" r="112" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.6" />
+            <circle cx="720" cy="230" r="150" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.3" strokeDasharray="3 10" />
             <g className="hb-ray-spin" style={{ ["--dur" as string]: "70s" }}>
               {Array.from({ length: 24 }, (_, i) => {
                 const a = (i * 15 * Math.PI) / 180;
                 const r2 = i % 2 ? 172 : 190;
                 const f = (r: number) => `${(720 + r * Math.cos(a)).toFixed(1)} ${(230 + r * Math.sin(a)).toFixed(1)}`;
-                return <path key={i} d={`M${f(152)} L${f(r2)}`} stroke="#C5A059" strokeWidth="0.6" strokeOpacity="0.45" />;
+                return <path key={i} d={`M${f(152)} L${f(r2)}`} stroke={T.oldgold} strokeWidth="0.6" strokeOpacity="0.45" />;
               })}
             </g>
           </g>
           <g id={`${uid}-citrus-slices`} className="hb-layer-mid">
             {[180, 1260].map((cx) => (
               <g key={cx}>
-                <circle cx={cx} cy="470" r="92" fill="var(--layer-back)" fillOpacity="0.55" stroke="#C5A059" strokeWidth="1.2" />
+                <circle cx={cx} cy="470" r="92" fill="var(--layer-back)" fillOpacity="0.55" stroke={T.oldgold} strokeWidth="1.2" />
                 <circle cx={cx} cy="470" r="80" stroke="#FFF3C4" strokeWidth="0.6" strokeOpacity="0.8" />
                 <circle cx={cx} cy="470" r="74" fill="#FFE9A3" fillOpacity="0.5" stroke="#FFF3C4" strokeWidth="1" />
                 {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
                   const rad = (a * Math.PI) / 180;
                   return <path key={a} d={`M${(cx - Math.cos(rad) * 70).toFixed(1)} ${(470 - Math.sin(rad) * 70).toFixed(1)} L${(cx + Math.cos(rad) * 70).toFixed(1)} ${(470 + Math.sin(rad) * 70).toFixed(1)}`} stroke="#FFF6CF" strokeWidth="1.1" />;
                 })}
-                <circle cx={cx} cy="470" r="6" fill="#FFF6CF" stroke="#C5A059" strokeWidth="0.6" />
+                <circle cx={cx} cy="470" r="6" fill="#FFF6CF" stroke={T.oldgold} strokeWidth="0.6" />
               </g>
             ))}
           </g>
-          <g id={`${uid}-citrus-leaves`} className="hb-layer-front" fill="#4F7A46" fillOpacity="0.7" stroke="#C5A059" strokeWidth="0.7">
+          <g id={`${uid}-citrus-leaves`} className="hb-layer-front" fill={T.foliage} fillOpacity="0.7" stroke={T.oldgold} strokeWidth="0.7">
             {[300, 520, 920, 1140].map((lx, i) => (
               <path key={lx} d={`M${lx} ${540 + (i % 2) * 30} q-34 -26 -6 -52 q30 16 6 52 Z`} />
             ))}
           </g>
           <g id={`${uid}-citrus-orchard`}>
-            <path d="M0 630 Q360 570 720 620 T1440 610 V720 H0 Z" fill="#4F7A46" fillOpacity="0.28" stroke="#C5A059" strokeWidth="1" />
-            <path d="M0 670 Q360 620 720 664 T1440 652" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.5" />
+            <path d="M0 630 Q360 570 720 620 T1440 610 V720 H0 Z" fill={T.foliage} fillOpacity="0.28" stroke={T.oldgold} strokeWidth="1" />
+            <path d="M0 670 Q360 620 720 664 T1440 652" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.5" />
           </g>
         </g>
       )}
@@ -873,27 +874,27 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
       {family === "ambar" && (
         <g opacity="0.82">
           <g id={`${uid}-dune-sun`} className="hb-layer-back">
-            <circle cx="720" cy="230" r="118" fill="var(--layer-back)" fillOpacity="0.48" stroke="#C5A059" strokeWidth="1.1" />
-            <circle cx="720" cy="230" r="136" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.5" />
-            <circle cx="720" cy="230" r="156" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.28" strokeDasharray="3 9" />
+            <circle cx="720" cy="230" r="118" fill="var(--layer-back)" fillOpacity="0.48" stroke={T.oldgold} strokeWidth="1.1" />
+            <circle cx="720" cy="230" r="136" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.5" />
+            <circle cx="720" cy="230" r="156" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.28" strokeDasharray="3 9" />
             {Array.from({ length: 16 }, (_, i) => {
               const a = (i * 22.5 * Math.PI) / 180;
               const f = (r: number) => `${(720 + r * Math.cos(a)).toFixed(1)} ${(230 + r * Math.sin(a)).toFixed(1)}`;
-              return <path key={i} d={`M${f(160)} L${f(i % 2 ? 182 : 200)}`} stroke="#FFF0BE" strokeWidth="0.6" strokeOpacity="0.45" />;
+              return <path key={i} d={`M${f(160)} L${f(i % 2 ? 182 : 200)}`} stroke={T.lightCream} strokeWidth="0.6" strokeOpacity="0.45" />;
             })}
           </g>
           <g id={`${uid}-dune-ridges`} className="hb-layer-mid">
-            <path d="M0 590 Q360 500 720 570 T1440 550 V720 H0 Z" fill="var(--layer-mid)" fillOpacity="0.46" stroke="#C5A059" strokeWidth="1.1" />
-            <path d="M0 650 Q420 580 840 640 T1440 620 V720 H0 Z" fill="var(--layer-front)" fillOpacity="0.42" stroke="#D4AF37" strokeWidth="1" />
-            <path d="M0 620 Q360 530 720 600 T1440 580" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.55" />
-            <path d="M0 690 Q420 620 840 680 T1440 660" stroke="#D4AF37" strokeWidth="0.55" strokeOpacity="0.45" />
+            <path d="M0 590 Q360 500 720 570 T1440 550 V720 H0 Z" fill="var(--layer-mid)" fillOpacity="0.46" stroke={T.oldgold} strokeWidth="1.1" />
+            <path d="M0 650 Q420 580 840 640 T1440 620 V720 H0 Z" fill="var(--layer-front)" fillOpacity="0.42" stroke={T.champagne} strokeWidth="1" />
+            <path d="M0 620 Q360 530 720 600 T1440 580" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.55" />
+            <path d="M0 690 Q420 620 840 680 T1440 660" stroke={T.champagne} strokeWidth="0.55" strokeOpacity="0.45" />
           </g>
-          <g id={`${uid}-dune-stars`} className="hb-layer-front" fill="#FFF0BE" stroke="#C5A059" strokeWidth="0.6">
+          <g id={`${uid}-dune-stars`} className="hb-layer-front" fill={T.lightCream} stroke={T.oldgold} strokeWidth="0.6">
             {[220, 480, 960, 1220].map((cx, i) => (
               <path key={cx} d={`M${cx} ${320 + (i % 2) * 64} l8 0 l8 9 l-8 9 l-8 0 l-8 -9 Z`} fillOpacity="0.7" />
             ))}
           </g>
-          <g className="hb-shimmer" style={{ ["--dur" as string]: "7.5s" }} opacity="0.35" fill="none" stroke="#FFF0BE" strokeWidth="0.8">
+          <g className="hb-shimmer" style={{ ["--dur" as string]: "7.5s" }} opacity="0.35" fill="none" stroke={T.lightCream} strokeWidth="0.8">
             <path d="M120 470 Q300 452 480 470 T840 468 T1200 472 T1380 466" strokeOpacity="0.5" />
             <path d="M200 540 Q380 524 560 540 T920 538 T1280 542" strokeOpacity="0.4" />
           </g>
@@ -904,9 +905,9 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
       {family === "oud" && (
         <g opacity="0.88">
           <g id={`${uid}-arches`} className="hb-arches">
-            <path d="M0 720 V340 Q360 120 720 240 Q1080 120 1440 340 V720 Z" fill="var(--layer-front)" fillOpacity="0.6" stroke="#C5A059" strokeWidth="1" />
-            <path d="M240 720 V400 Q720 210 1200 400 V720" fill="#3A3150" fillOpacity="0.45" stroke="#D4AF37" strokeWidth="1" />
-            <path d="M420 720 V470 Q720 320 1020 470 V720" fill="none" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.5" />
+            <path d="M0 720 V340 Q360 120 720 240 Q1080 120 1440 340 V720 Z" fill="var(--layer-front)" fillOpacity="0.6" stroke={T.oldgold} strokeWidth="1" />
+            <path d="M240 720 V400 Q720 210 1200 400 V720" fill="#3A3150" fillOpacity="0.45" stroke={T.champagne} strokeWidth="1" />
+            <path d="M420 720 V470 Q720 320 1020 470 V720" fill="none" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.5" />
           </g>
           <g id={`${uid}-oud-lattice`} className="hb-layer-back" fill="none" stroke="#C9A45A" strokeWidth="0.55" strokeOpacity="0.45">
             {Array.from({ length: 9 }, (_, i) => (
@@ -916,14 +917,14 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
           <g id={`${uid}-oud-stars`} className="hb-layer-mid">
             {[180, 360, 1080, 1260].map((cx, i) => (
               <g key={cx}>
-                <path d={`M${cx} ${300 + (i % 2) * 70} L${cx + 14} ${314 + (i % 2) * 70} L${cx + 28} ${300 + (i % 2) * 70} L${cx + 14} ${286 + (i % 2) * 70} Z`} fill="#D9B9E8" fillOpacity="0.7" stroke="#C5A059" strokeWidth="0.8" />
-                <circle cx={cx + 14} cy={300 + (i % 2) * 70} r="4" fill="#FFF0BE" />
+                <path d={`M${cx} ${300 + (i % 2) * 70} L${cx + 14} ${314 + (i % 2) * 70} L${cx + 28} ${300 + (i % 2) * 70} L${cx + 14} ${286 + (i % 2) * 70} Z`} fill="#D9B9E8" fillOpacity="0.7" stroke={T.oldgold} strokeWidth="0.8" />
+                <circle cx={cx + 14} cy={300 + (i % 2) * 70} r="4" fill={T.lightCream} />
               </g>
             ))}
           </g>
           <g id={`${uid}-oud-floor`} className="hb-layer-front">
-            <path d="M0 660 Q360 600 720 650 T1440 630 V720 H0 Z" fill="var(--layer-mid)" fillOpacity="0.5" stroke="#C5A059" strokeWidth="1" />
-            <path d="M0 690 Q360 640 720 684 T1440 668" stroke="#C5A059" strokeWidth="0.55" strokeOpacity="0.5" />
+            <path d="M0 660 Q360 600 720 650 T1440 630 V720 H0 Z" fill="var(--layer-mid)" fillOpacity="0.5" stroke={T.oldgold} strokeWidth="1" />
+            <path d="M0 690 Q360 640 720 684 T1440 668" stroke={T.oldgold} strokeWidth="0.55" strokeOpacity="0.5" />
           </g>
         </g>
       )}
@@ -931,12 +932,12 @@ export function BackdropScenery({ family, className }: { family: FamilyId; class
       {/* -------- Resto: atmósferas con color propio -------- */}
       {family !== "amaderada" && family !== "floral" && family !== "fresca" && family !== "citrica" && family !== "ambar" && family !== "oud" && (
         <g opacity="0.78">
-          <path d="M0 590 Q360 510 720 575 T1440 560 V720 H0 Z" fill={`url(#${uid}-sil)`} stroke="#C5A059" strokeWidth="1" />
-          <path d="M0 640 Q420 575 840 630 T1440 620 V720 H0 Z" fill={t.deep} fillOpacity="0.3" stroke="#C5A059" strokeWidth="1" />
+          <path d="M0 590 Q360 510 720 575 T1440 560 V720 H0 Z" fill={`url(#${uid}-sil)`} stroke={T.oldgold} strokeWidth="1" />
+          <path d="M0 640 Q420 575 840 630 T1440 620 V720 H0 Z" fill={t.deep} fillOpacity="0.3" stroke={T.oldgold} strokeWidth="1" />
           {[180, 320, 1120, 1260].map((cx, i) => (
             <g key={cx} transform={`translate(${cx} ${360 + (i % 2) * 70})`}>
-              <circle cx="0" cy="0" r="56" fill={t.accent} fillOpacity="0.3" stroke="#C5A059" strokeWidth="1" />
-              <path d="M0 -64 L14 -14 L64 0 L14 14 L0 64 L-14 14 L-64 0 L-14 -14 Z" fill={t.deep} fillOpacity="0.25" stroke="#C5A059" strokeWidth="0.9" />
+              <circle cx="0" cy="0" r="56" fill={t.accent} fillOpacity="0.3" stroke={T.oldgold} strokeWidth="1" />
+              <path d="M0 -64 L14 -14 L64 0 L14 14 L0 64 L-14 14 L-64 0 L-14 -14 Z" fill={t.deep} fillOpacity="0.25" stroke={T.oldgold} strokeWidth="0.9" />
             </g>
           ))}
         </g>

@@ -94,7 +94,7 @@ function PerfumeCardBase({ perfume, index, onOpen }: { perfume: Perfume; index: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.5, ease: SILK, delay: col * 0.07 }}
-      className="group relative flex cursor-pointer flex-col transition-transform duration-200 ease-out hover:-translate-y-1.5"
+      className="cv-card group relative flex cursor-pointer flex-col transition-transform duration-200 ease-out hover:-translate-y-1.5"
     >
       {/* Sombra de hover pre-renderizada: solo se funde la opacidad (el
           box-shadow animado repinta en cada fotograma). */}

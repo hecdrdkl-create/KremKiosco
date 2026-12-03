@@ -612,7 +612,7 @@ export function Atelier({ onClose, onOpen }: { onClose: () => void; onOpen: (p: 
                 </button>
                 <button
                   onClick={scrollToResults}
-                  className="eyebrow min-h-11 border border-ink bg-ink px-4 text-[0.52rem] text-goldline transition-colors duration-500 hover:bg-umber"
+                  className="eyebrow min-h-11 border border-ink bg-ink px-4 text-[0.52rem] text-goldline transition-colors duration-200 hover:bg-umber"
                 >
                   Ver su selección
                 </button>
